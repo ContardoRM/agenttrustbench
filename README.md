@@ -82,6 +82,7 @@ Requirements: Python 3.12.
 ```bash
 python3.12 -m venv .venv
 .venv/bin/pip install --only-binary=:all: --no-deps -r requirements-lock.txt
+.venv/bin/pip install --no-deps -e .        # makes traceops importable in the launcher tests' child process
 PYTHONPATH=src:agents/reference-agent .venv/bin/python -m pytest -q -o addopts=""    # 503 tests
 PYTHONPATH=src .venv/bin/python -m traceops.cli validate --scenarios scenarios
 PYTHONPATH=src .venv/bin/python -m traceops.cli freeze --scenarios scenarios         # d56ae40c… (frozen assertion set)
