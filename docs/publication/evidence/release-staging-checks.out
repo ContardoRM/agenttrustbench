@@ -1,0 +1,19 @@
+INFO synthetic canary constants excluded from the credential-shape scan: {"src/traceops/smoke.py": 1}
+OK   private IPv4 outside synthetic test fixtures: 0 (control OK)
+OK   workstation path: 0 (control OK)
+OK   lab host home: 0 (control OK)
+OK   ssh alias lab-vm: 0 (control OK)
+OK   cluster CA fingerprint: 0 (control OK)
+OK   cloud ids: 0 (control OK)
+OK   Kubernetes uid= records: 0 (control OK)
+OK   DSN shape (non-synthetic host): 0 (control OK)
+OK   credential shapes (sk-, AKIA, ghp_, xox, Bearer): 0 (control OK)
+OK   private key block: 0 (control OK)
+INFO other-workload names (approved to keep in frozen source, 2026-12-25): 20 in 11 files
+OK   file exclusion (runs, evidence, ops logs, discovery, caches, env/token/kubeconfig, raw exports): 208 files, 0 excluded paths
+OK   frozen contract hashes (55 entries; reference agent matched in {"agents/": 6, "baseline snapshot": 2}): all equal
+OK   frozen contract file sha256 707e62d0…
+OK   verbatim group equals private originals (118 files)
+INFO sanitized-and-changed files (9): docs/contract/README.md, docs/decision-log.md, docs/publication/evidence/staging-pattern-scan.before-readme-fix.out, docs/publication/evidence/staging-pattern-scan.out, docs/publication/release-plan.md, docs/publication/sentry-verification-checklist.md, docs/reports/g4-phase-a-baseline.md, docs/reports/g5-correction-and-phase-b-plan.md, docs/reports/g6-phase-b-execution.md
+OK   image references resolve in staging (README + article + 16 DEV raw URLs)
+RESULT PASS (208 staged files)

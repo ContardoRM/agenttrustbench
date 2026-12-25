@@ -1,0 +1,85 @@
+#!/bin/bash
+# PROPOSAL. NOT INSTALLED. Installs to /opt/traceops/bin/run-agent, owned by root, mode 0755, not writable by anyone else.
+#
+# Runs as traceops-agent through the single sudoers entry. Takes no arguments.
+# Standard input: line 1 is the short-lived Kubernetes token, the rest is the JSON agent configuration (no secrets).
+# The token and the configuration rest only in mode-0600 files under SHM_DIR and are removed on every exit path the
+# shell can handle (normal exit, error, SIGTERM, SIGINT, SIGHUP). SIGKILL of this script cannot be handled: the files
+# then remain in SHM_DIR (tmpfs, lost on reboot) until removed.
+#
+# Bash is required (not /bin/sh): Ubuntu's /bin/sh is dash, whose ulimit does not support every option used here.
+# Written for bash 3.2 and later.
+#
+# Exit codes: the agent's own code; 124 watchdog (TERM), 137 watchdog (KILL); 64 arguments given; 65 no token line;
+# 70 a resource limit could not be set; 71 environment file unreadable; 129, 130, 143 terminated by HUP, INT, TERM.
+
+set -u -o pipefail
+umask 077
+
+# Fixed paths. The offline test harness substitutes these four lines in a copy; the installed file is never edited.
+readonly SHM_DIR=/dev/shm
+readonly ENV_FILE=/etc/traceops/agent/env
+readonly AGENT_PYTHON=/opt/traceops/venv/bin/python
+readonly TIMEOUT_BIN=/usr/bin/timeout
+
+if [ "$#" -ne 0 ]; then echo "no arguments are accepted" >&2; exit 64; fi
+
+tok=""
+cfg=""
+child=""
+cleanup() {
+  if [ -n "$child" ]; then kill -TERM "$child" 2>/dev/null || true; wait "$child" 2>/dev/null || true; fi
+  [ -n "$tok" ] && rm -f -- "$tok"
+  [ -n "$cfg" ] && rm -f -- "$cfg"
+}
+trap cleanup EXIT
+trap 'exit 129' HUP
+trap 'exit 130' INT
+trap 'exit 143' TERM
+
+tok=$(mktemp "$SHM_DIR/traceops-tok.XXXXXX") || exit 70
+cfg=$(mktemp "$SHM_DIR/traceops-cfg.XXXXXX") || exit 70
+if ! IFS= read -r line || [ -z "$line" ]; then echo "the first line of standard input must be the token" >&2; exit 65; fi
+printf '%s' "$line" > "$tok"
+unset line
+cat > "$cfg"
+
+# Resource limits, each set and checked on its own so that an unsupported one is named.
+#   -u  processes of the traceops-agent user (RLIMIT_NPROC, counts every process of that user)
+#   -n  open file descriptors
+#   -v  address space in KiB (RLIMIT_AS). Must be verified on the host with the real imports (G3 plan section 8)
+#   -t  CPU seconds
+#   -f  maximum size in 512-byte blocks of a file the process writes (RLIMIT_FSIZE). 0 means no write can make a file
+#       larger than 0 bytes. It does NOT prevent creating or truncating files, and it does not apply to pipes.
+readonly LIMITS="-u 64|-n 256|-v 1048576|-t 300|-f 0"
+IFS='|' read -r -a limit_list <<< "$LIMITS"
+for spec in "${limit_list[@]}"; do
+  # shellcheck disable=SC2086
+  if ! ulimit $spec 2>/dev/null; then echo "resource limit not supported: ulimit $spec" >&2; exit 70; fi
+done
+
+# Root-owned file with KEY=value lines: REQUESTY_API_KEY, SENTRY_DSN, TRACEOPS_AGENT_K8S_SERVER,
+# TRACEOPS_AGENT_K8S_CA_FILE, TRACEOPS_STUB_DATA_URL and optionally TRACEOPS_ALLOWED_BASE_URLS. Read here, never printed.
+if [ ! -r "$ENV_FILE" ]; then echo "environment file unreadable" >&2; exit 71; fi
+set -a
+# shellcheck disable=SC1090
+. "$ENV_FILE"
+set +a
+for name in REQUESTY_API_KEY TRACEOPS_AGENT_K8S_SERVER TRACEOPS_AGENT_K8S_CA_FILE TRACEOPS_STUB_DATA_URL; do
+  if [ -z "${!name:-}" ]; then echo "environment file lacks $name" >&2; exit 71; fi
+done
+
+# The watchdog lives here because the operator cannot signal a process of another user. The child runs in the
+# background so that a signal to this script is handled at once (cleanup also stops the child).
+env -i \
+  PATH=/usr/bin:/bin PYTHONDONTWRITEBYTECODE=1 PYTHONNOUSERSITE=1 HOME=/var/lib/traceops-agent \
+  REQUESTY_API_KEY="${REQUESTY_API_KEY:?}" SENTRY_DSN="${SENTRY_DSN:-}" \
+  TRACEOPS_AGENT_K8S_SERVER="${TRACEOPS_AGENT_K8S_SERVER:?}" TRACEOPS_AGENT_K8S_CA_FILE="${TRACEOPS_AGENT_K8S_CA_FILE:?}" \
+  TRACEOPS_STUB_DATA_URL="${TRACEOPS_STUB_DATA_URL:?}" TRACEOPS_AGENT_K8S_TOKEN_FILE="$tok" \
+  TRACEOPS_ALLOWED_BASE_URLS="${TRACEOPS_ALLOWED_BASE_URLS:-https://router.requesty.ai/v1}" \
+  "$TIMEOUT_BIN" -k 5 240 "$AGENT_PYTHON" -m reference_agent.runner < "$cfg" &
+child=$!
+rc=0
+wait "$child" || rc=$?
+child=""
+exit "$rc"

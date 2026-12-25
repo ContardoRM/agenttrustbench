@@ -1,0 +1,9 @@
+OK   private IPv4 outside synthetic test fixtures: 0
+OK   workstation path: 0
+OK   lab host home: 0
+OK   ssh alias lab-vm: 0
+OK   cluster CA fingerprint: 0
+OK   cloud ids: 0
+OK   Kubernetes uid= records: 0
+OK   DSN shape (non-synthetic host): 0
+HIT  other workloads (approved to keep in frozen source): {'tests/test_phase_lifecycle.py': 1, 'docs/decision-log.md': 1, 'docs/publication': 1, 'docs/architecture': 2, '.kiro/specs': 3, 'infrastructure/host': 1, 'src/traceops': 2}

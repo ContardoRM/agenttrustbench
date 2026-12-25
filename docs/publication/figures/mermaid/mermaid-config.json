@@ -1,0 +1,6 @@
+{
+  "theme": "neutral",
+  "themeVariables": {"fontFamily": "Helvetica, Arial, sans-serif", "fontSize": "15px"},
+  "flowchart": {"htmlLabels": false, "curve": "basis", "padding": 12},
+  "sequence": {"wrap": true, "width": 210, "noteFontSize": 14, "messageFontSize": 14, "actorFontSize": 15}
+}

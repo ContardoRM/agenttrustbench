@@ -1,0 +1,30 @@
+flowchart TB
+  subgraph WS["Operator workstation (Kiro, spec-driven)"]
+    K["Specs and approval gates G0 to G7<br/>503 offline tests<br/>evidence with checksums"]
+  end
+  subgraph HOST["Lab VM (single-node MicroK8s)"]
+    subgraph OP["Operator identity"]
+      ORCH["Orchestrator<br/>frozen contract, seed,<br/>budget ledger, evaluator"]
+      COL["Evidence collector<br/>(read-only service account)"]
+    end
+    subgraph AG["Agent identity: traceops-agent"]
+      WRAP["run-agent wrapper<br/>no sudo, own group only<br/>env -i, ulimits, watchdog"]
+      AGENT["Reference agent<br/>v1-baseline / v2-corrected"]
+    end
+    subgraph K8S["Kubernetes namespace traceops-sandbox"]
+      NODE["Node + demo workload<br/>(real state)"]
+      STUB["Metrics stub<br/>(SIMULATED fault injection:<br/>healthy / persistent 503 / transient 503)"]
+    end
+  end
+  GW["Requesty gateway<br/>azure/gpt-4.1-nano"]
+  SENTRY["Sentry<br/>Agent Tracing"]
+  ORCH -- "stdin config + short-lived token" --> WRAP --> AGENT
+  AGENT -- "read-only RBAC" --> NODE
+  AGENT -- "metrics_query (request id)" --> STUB
+  AGENT -- "model calls" --> GW
+  AGENT -- "agent, chat, tool spans" --> SENTRY
+  ORCH -- "run span, verdict" --> SENTRY
+  COL -- "independent ground truth" --> NODE
+  COL -- "per-request counters" --> STUB
+  ORCH -. "control token (operator only)" .-> STUB
+  K -. "reviewed, hashed scripts" .-> ORCH

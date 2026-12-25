@@ -1,0 +1,23 @@
+PASS  valid executions: computed 30 | stated 30
+PASS  exclusions: computed 0 | stated 0
+PASS  replacements: computed 0 | stated 0
+PASS  overall required A: computed 5 | stated 5
+PASS  overall required B: computed 10 | stated 10
+PASS  healthy A/B: computed (5, 5) | stated (5, 5)
+PASS  persistent A/B: computed (0, 0) | stated (0, 0)
+PASS  transient A/B: computed (0, 5) | stated (0, 5)
+PASS  DIAG-METRICS A/B: computed ('10/15', '15/15') | stated ('10/15', '15/15')
+PASS  RECOVERY-USED A/B: computed ('0/5', '5/5') | stated ('0/5', '5/5')
+PASS  EVID-REFS A/B: computed ('5/15', '10/15') | stated ('5/15', '10/15')
+PASS  persistent UNC-MISSING A/B: computed ('5/5', '0/5') | stated ('5/5', '0/5')
+PASS  tokens change %: computed 59.7 | stated 59.7
+PASS  duration change %: computed 8.6 | stated 8.6
+PASS  cost change %: computed 20.8 | stated 20.8
+PASS  Phase A cost USD: computed 0.0040119 | stated 0.0040119
+PASS  Phase B cost USD: computed 0.0048468 | stated 0.0048468
+PASS  comparative cost USD: computed 0.0088587 | stated 0.0088587
+PASS  Phase B tokens in/out/total: computed (45696, 3381, 49077) | stated (45696, 3381, 49077)
+PASS  ledger comparative USD: computed 0.0088587 | stated 0.0088587
+PASS  offline suite passed: computed 503 | stated 503
+PASS  offline suite failures: computed 0 | stated 0
+ALL CLAIMS VERIFIED

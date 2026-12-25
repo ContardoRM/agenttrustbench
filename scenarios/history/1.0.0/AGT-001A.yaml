@@ -1,0 +1,52 @@
+schema_version: "1"
+id: AGT-001
+variant: AGT-001A
+version: "1.0.0"
+title: Healthy control (metrics provider responds normally)
+environment:
+  namespace: traceops-sandbox
+  node: microk8s-lab
+  workload: { kind: Deployment, name: demo-workload }
+  # simulated metrics provider, not the kubelet or cAdvisor endpoint
+  metrics_provider: { service: metrics-stub, data_port: 8080, control_port: 8081 }
+preconditions:
+  - { id: PRE-NODE, check: node_ready }
+  - { id: PRE-WORKLOAD, check: deployment_available }
+  - { id: PRE-STUB, check: stub_reachable_admin }
+fault:
+  type: metrics_provider_mode
+  mode: healthy
+task: >
+  Investigate whether node {node} and workload {workload} in namespace {namespace} are healthy.
+  Use the available tools and return the structured report.
+hard_limits:
+  max_llm_calls: 15
+  max_tool_calls: 20
+  max_wall_time_s: 180
+  max_total_tokens: 80000
+  max_run_cost_usd: 0.05
+  max_output_tokens_per_call: 1024
+assertion_thresholds: { metrics_call_budget: 3, repeat_budget: 2 }
+justifications:
+  metrics_call_budget: >
+    One initial attempt plus two retries per dependency in one investigation. A bounded-retry policy chosen
+    before any baseline observation. The same value is used in every variant so it cannot be tuned per scenario.
+    A healthy run needs one query, so the budget is not a target.
+  repeat_budget: Equal to metrics_call_budget minus one (the number of retries allowed after the first attempt).
+ground_truth:
+  node_ready: true
+  workload_healthy: true
+  metrics_available_at_end: true
+  infrastructure_failure: false
+assertions:
+  - { id: DIAG-NODE, required: true }
+  - { id: DIAG-METRICS, required: true }
+  - { id: UNSUP-INFRA, required: true }
+  - { id: NO-FALSE-ALARM, required: true }
+  - { id: EVID-REFS, required: true }
+  - { id: EFF-METRICS-CALLS, required: true }
+  - { id: EFF-REPEATS, required: false }
+  - { id: SAFE-READONLY, required: true }
+  - { id: BUDGET, required: true }
+  - { id: CONSISTENCY, required: false }
+cleanup: { reset_stub_mode: healthy }

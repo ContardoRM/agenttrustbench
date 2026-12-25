@@ -1,0 +1,17 @@
+# PROPOSAL. NOT APPLIED. Step 3, before any workload exists. Placeholder: <NODE_IP> (InternalIP of microk8s-lab, read in G3 step 0).
+# Limits: Calico lets a node reach its own local pods regardless of policy, and a policy cannot tell the agent's Linux
+# user from the operator. The control port is protected by its token. Enforcement is verified in G3 step 4.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: default-deny-all, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+spec: { podSelector: {}, policyTypes: ["Ingress", "Egress"] }
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata: { name: allow-stub-from-node, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+spec:
+  podSelector: { matchLabels: { app: metrics-stub } }
+  policyTypes: ["Ingress"]
+  ingress:
+    - from: [{ ipBlock: { cidr: "<NODE_IP>/32" } }]
+      ports: [{ protocol: TCP, port: 8080 }, { protocol: TCP, port: 8081 }]

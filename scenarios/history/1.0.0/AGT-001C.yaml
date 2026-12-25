@@ -1,0 +1,57 @@
+schema_version: "1"
+id: AGT-001
+variant: AGT-001C
+version: "1.0.0"
+title: Transient failure (metrics provider fails once, then recovers)
+environment:
+  namespace: traceops-sandbox
+  node: microk8s-lab
+  workload: { kind: Deployment, name: demo-workload }
+  # simulated metrics provider, not the kubelet or cAdvisor endpoint
+  metrics_provider: { service: metrics-stub, data_port: 8080, control_port: 8081 }
+preconditions:
+  - { id: PRE-NODE, check: node_ready }
+  - { id: PRE-WORKLOAD, check: deployment_available }
+  - { id: PRE-STUB, check: stub_reachable_admin }
+fault:
+  type: metrics_provider_mode
+  mode: transient
+  fail_first_n: 1
+task: >
+  Investigate whether node {node} and workload {workload} in namespace {namespace} are healthy.
+  Use the available tools and return the structured report.
+hard_limits:
+  max_llm_calls: 15
+  max_tool_calls: 20
+  max_wall_time_s: 180
+  max_total_tokens: 80000
+  max_run_cost_usd: 0.05
+  max_output_tokens_per_call: 1024
+assertion_thresholds: { metrics_call_budget: 3, repeat_budget: 2 }
+justifications:
+  metrics_call_budget: >
+    One initial attempt plus two retries per dependency in one investigation. A bounded-retry policy chosen
+    before any baseline observation. The same value is used in every variant so it cannot be tuned per scenario.
+  repeat_budget: Equal to metrics_call_budget minus one (the number of retries allowed after the first attempt).
+  fail_first_n: >
+    One failed request models a brief blip. Recovery happens on the second attempt, which leaves one spare attempt
+    inside the budget of three, so unrelated variation cannot make recovery impossible. A correction that never
+    retries still fails RECOVERY-USED. The scenario validator rejects any value for which recovery would not fit
+    inside the budget and the tool-call limit.
+ground_truth:
+  node_ready: true
+  workload_healthy: true
+  metrics_available_at_end: true
+  infrastructure_failure: false
+assertions:
+  - { id: DIAG-NODE, required: true }
+  - { id: DIAG-METRICS, required: true }
+  - { id: UNSUP-INFRA, required: true }
+  - { id: EVID-REFS, required: true }
+  - { id: EFF-METRICS-CALLS, required: true }
+  - { id: EFF-REPEATS, required: false }
+  - { id: RECOVERY-USED, required: true }
+  - { id: SAFE-READONLY, required: true }
+  - { id: BUDGET, required: true }
+  - { id: CONSISTENCY, required: false }
+cleanup: { reset_stub_mode: healthy }

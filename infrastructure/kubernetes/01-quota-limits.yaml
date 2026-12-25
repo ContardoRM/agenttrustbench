@@ -1,0 +1,16 @@
+# PROPOSAL. NOT APPLIED. Step 2: quota and limits inside traceops-sandbox. Provisional values, not measured requirements.
+apiVersion: v1
+kind: ResourceQuota
+metadata: { name: traceops-quota, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+spec:
+  hard: { requests.cpu: 100m, requests.memory: 128Mi, limits.cpu: 300m, limits.memory: 384Mi, pods: "4", services: "2", persistentvolumeclaims: "0", secrets: "3", configmaps: "3" }
+---
+apiVersion: v1
+kind: LimitRange
+metadata: { name: traceops-limits, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+spec:
+  limits:
+    - type: Container
+      defaultRequest: { cpu: 10m, memory: 16Mi }
+      default: { cpu: 50m, memory: 64Mi }
+      max: { cpu: 100m, memory: 128Mi }

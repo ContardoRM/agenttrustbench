@@ -1,0 +1,2 @@
+staged 206 files (118 verbatim, 9 sanitized-and-changed)
+replacement totals: {"workstation home": 1, "lab host home": 0, "ssh alias": 54, "lab node IP": 1, "second node IP": 0, "cluster service IPs": 0, "other private IPs": 0, "cluster CA fingerprint": 0, "CA fingerprint prefix": 0, "cloud provider ids": 0, "cloud user": 0, "cloud vendor agent files": 0, "kubernetes object uids": 0}

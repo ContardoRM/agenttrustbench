@@ -1,0 +1,68 @@
+{
+  "cells": {
+    "AGT-001A/v1-baseline": {
+      "excluded": 0,
+      "excluded_by_cause": {
+        "environment": 0,
+        "external": 0,
+        "harness": 0,
+        "unknown": 0
+      },
+      "planned": 5,
+      "primary_failures": 0,
+      "primary_runs": 5,
+      "valid": 5,
+      "valid_with_findings": 0,
+      "worst_case_failures": 0,
+      "worst_case_runs": 5
+    },
+    "AGT-001B/v1-baseline": {
+      "excluded": 0,
+      "excluded_by_cause": {
+        "environment": 0,
+        "external": 0,
+        "harness": 0,
+        "unknown": 0
+      },
+      "planned": 5,
+      "primary_failures": 5,
+      "primary_runs": 5,
+      "valid": 5,
+      "valid_with_findings": 0,
+      "worst_case_failures": 5,
+      "worst_case_runs": 5
+    },
+    "AGT-001C/v1-baseline": {
+      "excluded": 0,
+      "excluded_by_cause": {
+        "environment": 0,
+        "external": 0,
+        "harness": 0,
+        "unknown": 0
+      },
+      "planned": 5,
+      "primary_failures": 5,
+      "primary_runs": 5,
+      "valid": 5,
+      "valid_with_findings": 0,
+      "worst_case_failures": 5,
+      "worst_case_runs": 5
+    }
+  },
+  "cost_reconciliation": {
+    "availability": "unavailable",
+    "dashboard_total_usd": null,
+    "difference_usd": null,
+    "per_request_sum_usd": 0.0040119
+  },
+  "costs_with_catalog_upper_bound": [],
+  "excluded_runs": [],
+  "exclusion_codes": {},
+  "incomplete_cells": [],
+  "invalid_run_rate": 0.0,
+  "not_started": [],
+  "note": "No run is deleted or silently replaced. Excluded runs keep their evidence, traces and costs. Runs with findings and agent failures are never replaced. worst_case_* counts every excluded run with cause external or unknown as a potential failure.",
+  "replacement_runs": [],
+  "runs_with_findings": [],
+  "total_cost_usd": 0.0040119
+}

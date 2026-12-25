@@ -1,0 +1,110 @@
+{
+  "checks": [
+    {
+      "check": "all phase trace ids present",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "inventory per trace equals the run's own records",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "run span name traceops.run <variant>",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "chat spans name the requested model",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "tool spans: names and status multiset equal local outcomes",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "chat token pairs equal local model-call usage",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "traceops.run_id on every span",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "gen_ai.conversation.id = run id on AI spans",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "root span carries no gen_ai.conversation.id (Requirement 7)",
+      "detail": "15/15",
+      "result": "PASS"
+    },
+    {
+      "check": "tool spans map one-to-one to local tool invocation ids",
+      "detail": "export lacks traceops.tool_invocation_id",
+      "result": "NOT EVALUATED"
+    },
+    {
+      "check": "error.type equals the local error class on every tool span (deferred http_503 check)",
+      "detail": "export lacks error.type, traceops.tool_invocation_id",
+      "result": "NOT EVALUATED"
+    },
+    {
+      "check": "retry attempts carry traceops.tool_attempt_of = first attempt",
+      "detail": "export lacks traceops.tool_attempt_of, traceops.tool_invocation_id",
+      "result": "NOT EVALUATED"
+    },
+    {
+      "check": "parent hierarchy run > agent > chat and tool (deferred)",
+      "detail": "export lacks parent_span",
+      "result": "NOT EVALUATED"
+    },
+    {
+      "check": "gen_ai.tool.name equals the tool (deferred)",
+      "detail": "export lacks gen_ai.tool.name",
+      "result": "NOT EVALUATED"
+    },
+    {
+      "check": "gen_ai.request.model and gen_ai.agent.name (deferred)",
+      "detail": "export lacks gen_ai.request.model, gen_ai.agent.name",
+      "result": "NOT EVALUATED"
+    },
+    {
+      "check": "aggregate tokens",
+      "detail": "server 27595/3131/30726 local 27595/3131/30726",
+      "result": "PASS"
+    },
+    {
+      "check": "content attributes present in export with values (deferred)",
+      "detail": "no content column exported",
+      "result": "NOT EVALUATED"
+    }
+  ],
+  "columns": [
+    "gen_ai.conversation.id",
+    "gen_ai.usage.input_tokens",
+    "gen_ai.usage.output_tokens",
+    "id",
+    "project",
+    "project.name",
+    "span.description",
+    "span.duration",
+    "span.name",
+    "span.op",
+    "span.status",
+    "timestamp",
+    "trace",
+    "traceops.run_id",
+    "transaction",
+    "transaction.span_id"
+  ],
+  "expected_phase_spans": 120,
+  "export_spans": 175,
+  "phase_spans": 120
+}

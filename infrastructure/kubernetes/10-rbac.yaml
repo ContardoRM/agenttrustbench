@@ -1,0 +1,40 @@
+# PROPOSAL. NOT APPLIED. Read-only. No Secret access, no write verb, no wildcard.
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: traceops-agent, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+automountServiceAccountToken: false
+---
+apiVersion: v1
+kind: ServiceAccount
+metadata: { name: traceops-evidence, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+automountServiceAccountToken: false
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: { name: traceops-read, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+rules:
+  - { apiGroups: [""], resources: ["pods"], verbs: ["get", "list"] }
+  - { apiGroups: ["apps"], resources: ["deployments"], verbs: ["get"] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: { name: traceops-read, namespace: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: Role, name: traceops-read }
+subjects:
+  - { kind: ServiceAccount, name: traceops-agent, namespace: traceops-sandbox }
+  - { kind: ServiceAccount, name: traceops-evidence, namespace: traceops-sandbox }
+---
+# Nodes are cluster-scoped, so one ClusterRole is unavoidable. `resourceNames` limits it to the lab node.
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata: { name: traceops-node-read, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+rules:
+  - { apiGroups: [""], resources: ["nodes"], resourceNames: ["microk8s-lab"], verbs: ["get"] }
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata: { name: traceops-node-read, labels: { app.kubernetes.io/managed-by: traceops-g3 } }
+roleRef: { apiGroup: rbac.authorization.k8s.io, kind: ClusterRole, name: traceops-node-read }
+subjects:
+  - { kind: ServiceAccount, name: traceops-agent, namespace: traceops-sandbox }
+  - { kind: ServiceAccount, name: traceops-evidence, namespace: traceops-sandbox }

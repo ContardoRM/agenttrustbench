@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "traceops"
+version = "0.1.0"
+description = "Working name. Reliability testing for AI agents that investigate infrastructure incidents (provisional public name: AgentTrustBench)."
+readme = "README.md"
+license = { text = "Apache-2.0" }
+requires-python = ">=3.12,<3.13"
+# Exact pins: combination selected by the offline integration tests (see docs/decision-log.md).
+dependencies = [
+  "pydantic==2.14.4",
+  "PyYAML==6.0.5",
+  "httpx==0.29.0",
+  "openai==2.54.0",
+  "sentry-sdk==3.0.2",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==9.2.0",
+  "hypothesis==6.177.3",
+  "ruff==0.17.8",
+]
+
+[project.scripts]
+traceops = "traceops.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src", "agents/reference-agent"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src", "agents/reference-agent"]
+testpaths = ["tests"]
+addopts = "-q"
+markers = [
+  "synthetic: test uses synthetic fixtures or in-process fakes (never real integration evidence)",
+]
+
+[tool.ruff]
+line-length = 110
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP"]
+ignore = ["E501", "UP046", "UP047"]

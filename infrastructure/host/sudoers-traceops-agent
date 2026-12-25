@@ -1,0 +1,8 @@
+# PROPOSAL. NOT INSTALLED. Destination: /etc/sudoers.d/traceops-agent, owner root, mode 0440.
+# Replace <OPERATOR> with the operator's Linux user. Validate before installing: visudo -cf <file>
+# Keep a second root shell open while installing.
+#
+# The only delegation: run one fixed root-owned script as traceops-agent. The empty argument list "" means that no
+# argument is accepted. No other command, no root, no wildcard, no environment passthrough.
+Defaults!/opt/traceops/bin/run-agent env_reset, !setenv
+<OPERATOR> ALL=(traceops-agent) NOPASSWD: /opt/traceops/bin/run-agent ""

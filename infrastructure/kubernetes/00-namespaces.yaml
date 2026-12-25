@@ -1,0 +1,8 @@
+# PROPOSAL. NOT APPLIED. Step 1: namespaces only (dry run and apply separately from the namespaced objects).
+apiVersion: v1
+kind: Namespace
+metadata: { name: traceops-sandbox, labels: { app.kubernetes.io/managed-by: traceops-g3, app.kubernetes.io/part-of: traceops } }
+---
+apiVersion: v1
+kind: Namespace
+metadata: { name: traceops-system, labels: { app.kubernetes.io/managed-by: traceops-g3, app.kubernetes.io/part-of: traceops } }

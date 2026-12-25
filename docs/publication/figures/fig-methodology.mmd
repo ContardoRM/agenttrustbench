@@ -1,0 +1,11 @@
+flowchart TB
+  S["Scenarios AGT-001A/B/C<br/>(healthy, persistent 503, transient 503)"] --> F["Contract frozen before any run<br/>assertion set d56ae40c, model, limits, seed 4242"]
+  F --> PA["Phase A: v1-baseline<br/>15 runs, randomized order"]
+  PA --> RCA["Root-cause analysis<br/>code, prompt, tool semantics, traces"]
+  RCA --> C["v2-corrected<br/>bounded recovery + tool-result semantics + prompt rules<br/>(offline tests only)"]
+  C --> PB["Phase B: v2-corrected<br/>15 runs, same order and contract"]
+  PA --> E["Unchanged deterministic evaluator<br/>agent report vs independent evidence"]
+  PB --> E
+  E --> R["Comparison: pass rates, assertions,<br/>tokens, duration, gateway cost"]
+  PA -.-> T["Sentry traces<br/>reconciled with local artifacts"]
+  PB -.-> T

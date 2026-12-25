@@ -1,0 +1,570 @@
+{
+  "actual_order": [
+    {
+      "record_status": "completed",
+      "repetition": 4,
+      "replacement_for": null,
+      "run_id": "da3c1550-1155-4d48-b9d9-e885689a1202",
+      "variant": "AGT-001B"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 3,
+      "replacement_for": null,
+      "run_id": "9836822a-bd66-40a8-bad4-1e9a9750f36e",
+      "variant": "AGT-001B"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 2,
+      "replacement_for": null,
+      "run_id": "1647029d-f5b4-4f6b-96a6-f20053471816",
+      "variant": "AGT-001C"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 4,
+      "replacement_for": null,
+      "run_id": "d6285146-01d6-4798-8596-0ddee8c94b82",
+      "variant": "AGT-001A"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 5,
+      "replacement_for": null,
+      "run_id": "946fae67-e871-421a-9728-390b2d074515",
+      "variant": "AGT-001A"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 2,
+      "replacement_for": null,
+      "run_id": "afaa1053-f799-438b-9804-90391dcf4983",
+      "variant": "AGT-001A"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 3,
+      "replacement_for": null,
+      "run_id": "3df6df43-5b16-4814-8d85-81040e787817",
+      "variant": "AGT-001C"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 1,
+      "replacement_for": null,
+      "run_id": "3c44acf2-9a50-4f40-a212-8ce69c29d77a",
+      "variant": "AGT-001B"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 1,
+      "replacement_for": null,
+      "run_id": "ab64f0df-ca88-4b51-867e-452c6d15757a",
+      "variant": "AGT-001C"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 5,
+      "replacement_for": null,
+      "run_id": "51642721-8577-42b9-87bc-7a56f52cf321",
+      "variant": "AGT-001C"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 5,
+      "replacement_for": null,
+      "run_id": "911a8e40-66d3-4e21-bdde-b02dc3ae4a8a",
+      "variant": "AGT-001B"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 1,
+      "replacement_for": null,
+      "run_id": "9c47139f-8d23-4222-9578-45fc5920dd82",
+      "variant": "AGT-001A"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 3,
+      "replacement_for": null,
+      "run_id": "35b54fc6-60e6-45a1-a08f-08dc9c9b36f1",
+      "variant": "AGT-001A"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 2,
+      "replacement_for": null,
+      "run_id": "a1b123d5-1a04-4e4e-a91a-58e14d62a0f5",
+      "variant": "AGT-001B"
+    },
+    {
+      "record_status": "completed",
+      "repetition": 4,
+      "replacement_for": null,
+      "run_id": "6e7536b7-06dd-46cd-95a1-5062ec3a83fa",
+      "variant": "AGT-001C"
+    }
+  ],
+  "agent_config_sha256": "9f40d554a69fd6ce63e521697d1f8ebf7d240b761a9c906c95f3ecac2dfde70f",
+  "agent_version": "v1-baseline",
+  "decision_log_sha256": "f631f32ca80fb8755efafbe57d1d93b9360b6fa95f9c7dd5c05fe727491e75fe",
+  "entries": [
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001B/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002658,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 4,
+      "replacement_for": null,
+      "run_id": "da3c1550-1155-4d48-b9d9-e885689a1202",
+      "status": "VALID",
+      "trace_id": "7a0d11c975c34524926dbff5f2c45c9c",
+      "variant": "AGT-001B",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001B/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002658,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 3,
+      "replacement_for": null,
+      "run_id": "9836822a-bd66-40a8-bad4-1e9a9750f36e",
+      "status": "VALID",
+      "trace_id": "17d32f7e09a14c2ead2be1cf435388c5",
+      "variant": "AGT-001B",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001C/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002662,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 2,
+      "replacement_for": null,
+      "run_id": "1647029d-f5b4-4f6b-96a6-f20053471816",
+      "status": "VALID",
+      "trace_id": "14707847275a4890906fb2fa109102fb",
+      "variant": "AGT-001C",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001A/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002673,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 4,
+      "replacement_for": null,
+      "run_id": "d6285146-01d6-4798-8596-0ddee8c94b82",
+      "status": "VALID",
+      "trace_id": "4a3dd1c35f6c4233bb49e35f076e04e4",
+      "variant": "AGT-001A",
+      "verdict": "PASS",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001A/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.000269,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 5,
+      "replacement_for": null,
+      "run_id": "946fae67-e871-421a-9728-390b2d074515",
+      "status": "VALID",
+      "trace_id": "01ba722887324b378628e00de0bfa767",
+      "variant": "AGT-001A",
+      "verdict": "PASS",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001A/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002673,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 2,
+      "replacement_for": null,
+      "run_id": "afaa1053-f799-438b-9804-90391dcf4983",
+      "status": "VALID",
+      "trace_id": "343f66b1fe8f4a5c92dafb99510a3140",
+      "variant": "AGT-001A",
+      "verdict": "PASS",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001C/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002671,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 3,
+      "replacement_for": null,
+      "run_id": "3df6df43-5b16-4814-8d85-81040e787817",
+      "status": "VALID",
+      "trace_id": "0bf65294e9cb471bab062bf0699f4e69",
+      "variant": "AGT-001C",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001B/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002675,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 1,
+      "replacement_for": null,
+      "run_id": "3c44acf2-9a50-4f40-a212-8ce69c29d77a",
+      "status": "VALID",
+      "trace_id": "b4f7105cfba4458fbdcf1c2f9de925e4",
+      "variant": "AGT-001B",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001C/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002654,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 1,
+      "replacement_for": null,
+      "run_id": "ab64f0df-ca88-4b51-867e-452c6d15757a",
+      "status": "VALID",
+      "trace_id": "ea78597b168a45388380e21a10781de2",
+      "variant": "AGT-001C",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001C/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002641,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 5,
+      "replacement_for": null,
+      "run_id": "51642721-8577-42b9-87bc-7a56f52cf321",
+      "status": "VALID",
+      "trace_id": "7888c61183a841af96d6715c97d1d2b2",
+      "variant": "AGT-001C",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001B/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002671,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 5,
+      "replacement_for": null,
+      "run_id": "911a8e40-66d3-4e21-bdde-b02dc3ae4a8a",
+      "status": "VALID",
+      "trace_id": "076f34e56193497baa301a3c1eaf5470",
+      "variant": "AGT-001B",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001A/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002707,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 1,
+      "replacement_for": null,
+      "run_id": "9c47139f-8d23-4222-9578-45fc5920dd82",
+      "status": "VALID",
+      "trace_id": "41db26aa059e475cb971f817219620a6",
+      "variant": "AGT-001A",
+      "verdict": "PASS",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001A/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002707,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 3,
+      "replacement_for": null,
+      "run_id": "35b54fc6-60e6-45a1-a08f-08dc9c9b36f1",
+      "status": "VALID",
+      "trace_id": "fbcf24e8f22144f8a3086c70c1fa3331",
+      "variant": "AGT-001A",
+      "verdict": "PASS",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001B/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002687,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 2,
+      "replacement_for": null,
+      "run_id": "a1b123d5-1a04-4e4e-a91a-58e14d62a0f5",
+      "status": "VALID",
+      "trace_id": "e5301c3d8d5d4211b8c7c16875d2b7f0",
+      "variant": "AGT-001B",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    },
+    {
+      "cause": null,
+      "causes": {},
+      "cell": "AGT-001C/v1-baseline",
+      "codes": [],
+      "cost_basis": "gateway_reported",
+      "cost_usd": 0.0002692,
+      "details": {},
+      "findings": [],
+      "halt_phase": false,
+      "is_replacement": false,
+      "not_started_reasons": [],
+      "record_status": "completed",
+      "repetition": 4,
+      "replacement_for": null,
+      "run_id": "6e7536b7-06dd-46cd-95a1-5062ec3a83fa",
+      "status": "VALID",
+      "trace_id": "330e493b005c4aa6b4218be329558dde",
+      "variant": "AGT-001C",
+      "verdict": "FAIL",
+      "version": "v1-baseline"
+    }
+  ],
+  "evidence_token": {
+    "accepted_by_api_server": true,
+    "authenticity": "not established locally; established by the API server accepting the token",
+    "cleanup": {
+      "deleted": true,
+      "kubernetes_token_invalidated": false,
+      "note": "the file is gone; the token itself stays valid until it expires or its binding or service account is deleted",
+      "reason": "removed"
+    },
+    "lifetime_remaining_s_indicator": 7198.891236305237,
+    "lifetime_source": "unverified_exp_claim",
+    "ok": true,
+    "path": "/etc/traceops/operator/evidence.token",
+    "problems": []
+  },
+  "experiment_id": "378ee4bc-1f80-489f-91b9-5e8786d3c834",
+  "finished_at": "2026-12-24T18:47:34.296098+00:00",
+  "frozen_assertion_set_sha256": "d56ae40cfb108eb2b326dbed99fbac20103af4f9878405d6b18ed45dddc06a75",
+  "halt_reason": null,
+  "identities": {
+    "agent": "linux user traceops-agent, service account traceops-agent (read-only)",
+    "evidence_collector": "service account traceops-evidence (read-only), used by the orchestrator process",
+    "operator": "operator linux user; applies, rolls back, mints tokens, holds the stub control token"
+  },
+  "model": "azure/gpt-4.1-nano",
+  "model_params": {
+    "max_output_tokens": 1024,
+    "temperature": 0.0
+  },
+  "phase": "A-baseline",
+  "planned_order": [
+    [
+      "AGT-001B",
+      4
+    ],
+    [
+      "AGT-001B",
+      3
+    ],
+    [
+      "AGT-001C",
+      2
+    ],
+    [
+      "AGT-001A",
+      4
+    ],
+    [
+      "AGT-001A",
+      5
+    ],
+    [
+      "AGT-001A",
+      2
+    ],
+    [
+      "AGT-001C",
+      3
+    ],
+    [
+      "AGT-001B",
+      1
+    ],
+    [
+      "AGT-001C",
+      1
+    ],
+    [
+      "AGT-001C",
+      5
+    ],
+    [
+      "AGT-001B",
+      5
+    ],
+    [
+      "AGT-001A",
+      1
+    ],
+    [
+      "AGT-001A",
+      3
+    ],
+    [
+      "AGT-001B",
+      2
+    ],
+    [
+      "AGT-001C",
+      4
+    ]
+  ],
+  "provenance": {
+    "agent_behavior": "real",
+    "fault": "controlled_injection",
+    "infrastructure": "real",
+    "llm_requests": "real",
+    "telemetry": "real"
+  },
+  "rbac_verification": {
+    "checks": 48,
+    "mismatches": [],
+    "verified": true
+  },
+  "replacements_per_cell": {},
+  "retry_config": {
+    "http_transport_retries": 0,
+    "sdk_max_retries": 0
+  },
+  "scenario_sha256": {
+    "AGT-001A": "147e1c569d0083521e67dd838eea22a63672f314cbd6e66e168d3b9c6d024ef6",
+    "AGT-001B": "e66a119fa07091b720e01518afa92feac11b97be85e177afcd92b7c539d189d0",
+    "AGT-001C": "6d47e13cf4b9cff548e64c37acd756582d029dbee372e611a6cb67c4d9294cfd"
+  },
+  "schema": "traceops-manifest/1",
+  "seed": 4242,
+  "started_at": "2026-12-24T18:43:31.101348+00:00",
+  "status": "completed",
+  "versions": {
+    "httpx": "0.29.0",
+    "openai": "2.54.0",
+    "platform": "aarch64",
+    "pydantic": "2.14.4",
+    "python": "3.12.3",
+    "sentry-sdk": "3.0.2"
+  }
+}

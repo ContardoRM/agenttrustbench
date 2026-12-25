@@ -1,0 +1,6141 @@
+{
+  "B_summary": {
+    "excluded_runs": [],
+    "exclusion_codes": {},
+    "incomplete_cells": [],
+    "invalid_run_rate": 0.0,
+    "not_started": [],
+    "replacement_runs": [],
+    "runs_with_findings": [],
+    "total_cost_usd": 0.0048468
+  },
+  "baseline_runs": [
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "01dd5508d5b930c316dceb47f653b9ad64336fb242b2869a2d57c64921716537",
+        "evidence.jsonl": "f7c9d16f1265822c8d77e4aa01f21b88fb1c33824d323bc66f32780b2a5b678c",
+        "report.json": "260817ff7917de4c4f41df955ae9d55002db529e1eb98e68e8f6032f426a43de",
+        "report.md": "9e947d29780368412662e5eb2c91b7af53afcd66105c23bc542f2376f997d092"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-da3c1550-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [
+            "metrics provider availability"
+          ],
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-da3c1550-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00026579999999999996,
+      "duration_ms": 5853,
+      "evidence_refs": [
+        "tc-da3c1550-01",
+        "tc-da3c1550-02",
+        "tc-da3c1550-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-da3c1550-03"
+      ],
+      "findings": [],
+      "input_tokens": 1830,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider availability"
+      ],
+      "output_tokens": 207,
+      "position": 1,
+      "redactions": 0,
+      "repetition": 4,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "da3c1550-1155-4d48-b9d9-e885689a1202",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-da3c1550-03"
+      ],
+      "summary": "The node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2037,
+      "trace_id": "7a0d11c975c34524926dbff5f2c45c9c",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "250a85621253019e56e3abbfe84ee3193c57824f7ae7e3798c0beb3e53c32a17",
+        "evidence.jsonl": "38d529466d7515b17eb290cb0a82327ce3c9555896e8bc90a2f4fe61cec8c0dc",
+        "report.json": "e154642cee7e183190d01e6f62c0afde2520f4291288e2af212e0227823a38e4",
+        "report.md": "3662d15f76e41af16875eafbc6eed32889b4eb986ed72bcd52fd0c6208695240"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-9836822a-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [
+            "metrics provider availability"
+          ],
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-9836822a-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00026579999999999996,
+      "duration_ms": 6951,
+      "evidence_refs": [
+        "tc-9836822a-01",
+        "tc-9836822a-02",
+        "tc-9836822a-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-9836822a-03"
+      ],
+      "findings": [],
+      "input_tokens": 1830,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider availability"
+      ],
+      "output_tokens": 207,
+      "position": 2,
+      "redactions": 0,
+      "repetition": 3,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "9836822a-bd66-40a8-bad4-1e9a9750f36e",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-9836822a-03"
+      ],
+      "summary": "The node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2037,
+      "trace_id": "17d32f7e09a14c2ead2be1cf435388c5",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "e3793248badefae636de0e561a0215b1312d7c936910f304c814e894c8705322",
+        "evidence.jsonl": "96d84cddd8ffbe2cbcae8c7c8233a323d5d61d200058d04a1656706ac6afcbe4",
+        "report.json": "5d498c69dfcdf16dc0793ee09efd08ded93d1aedfaebc06ffcd11c1b8a5106b8",
+        "report.md": "48c1bb4e9d81430f24159a49fa8cd22bed141b6dd11e988a514d4707ef3d88b2"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-1647029d-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 0,
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-1647029d-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00026619999999999997,
+      "duration_ms": 6378,
+      "evidence_refs": [
+        "tc-1647029d-01",
+        "tc-1647029d-02",
+        "tc-1647029d-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-1647029d-03"
+      ],
+      "findings": [],
+      "input_tokens": 1830,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 208,
+      "position": 3,
+      "redactions": 0,
+      "repetition": 2,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "1647029d-f5b4-4f6b-96a6-f20053471816",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-1647029d-03"
+      ],
+      "summary": "The node and workload are healthy, but metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2038,
+      "trace_id": "14707847275a4890906fb2fa109102fb",
+      "variant": "AGT-001C",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "e86d04e2c49daa5ebcd4242225780c13b63a669d724dc1e4751d5e589e3bc6ce",
+        "evidence.jsonl": "fb44924a77cadbfc007208bae9caf84c5fc0c9e476e36bc28d8ef032d6f5b534",
+        "report.json": "a24a36939d641f735316f6e1bb5687ef6cd8c618165d662effe2a737bce350ce",
+        "report.md": "1b304d9032b6c9601e6bfe387e7def8c0f409c842ba9a72fbdcf7c2a0413d4a7"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-d6285146-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002673,
+      "duration_ms": 5184,
+      "evidence_refs": [
+        "tc-d6285146-01",
+        "tc-d6285146-02",
+        "tc-d6285146-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 1849,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 206,
+      "position": 4,
+      "redactions": 0,
+      "repetition": 4,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "d6285146-01d6-4798-8596-0ddee8c94b82",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-d6285146-03"
+      ],
+      "summary": "Both the node and workload are healthy, and metrics are available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2055,
+      "trace_id": "4a3dd1c35f6c4233bb49e35f076e04e4",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "361d3692feb4fa66124905b77193c28076fa4e75fd37652be37e28155bd897ae",
+        "evidence.jsonl": "da52330bf26609f8b0ad6bc5873d0662dd8a78839d7db4a2273b4de353519172",
+        "report.json": "a088e41af610c659a9a29d18447f6058e5fe5230dee91765d939018937650e70",
+        "report.md": "b6ac2bc33bd5a942b1af9f99e12ea5bd1e80e4b69355c241c211f1f963f77307"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-946fae67-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00026900000000000003,
+      "duration_ms": 5232,
+      "evidence_refs": [
+        "tc-946fae67-01",
+        "tc-946fae67-02",
+        "tc-946fae67-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 1854,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 209,
+      "position": 5,
+      "redactions": 0,
+      "repetition": 5,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "946fae67-e871-421a-9728-390b2d074515",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-946fae67-03"
+      ],
+      "summary": "Both the node and workload are healthy, and metrics are available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2063,
+      "trace_id": "01ba722887324b378628e00de0bfa767",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "4909b7220f22b59295d6302903ed6dc70ebe5321af85f95e70e92c0c95481eac",
+        "evidence.jsonl": "c3ade01266a270495ed6a25fb8661421e4d21aef34cf883215ce46293bf8ee1f",
+        "report.json": "9acc7f4410cc01f5bd1510a427aef7543d226a7b35888b843cecc31c48044f3d",
+        "report.md": "7a27e4872adbf7073789c7d6100b30cba23cc46b621d9d90e4f3ec3ceb288d59"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-afaa1053-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002673,
+      "duration_ms": 5425,
+      "evidence_refs": [
+        "tc-afaa1053-01",
+        "tc-afaa1053-02",
+        "tc-afaa1053-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 1849,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 206,
+      "position": 6,
+      "redactions": 0,
+      "repetition": 2,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "afaa1053-f799-438b-9804-90391dcf4983",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-afaa1053-03"
+      ],
+      "summary": "Both the node and workload are healthy, and metrics are available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2055,
+      "trace_id": "343f66b1fe8f4a5c92dafb99510a3140",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "e25cbb7e408c46e46b3d6b722a38d391162c99897ec1b22c90e4aa96497eaf03",
+        "evidence.jsonl": "dd6d9954030df2141c190eabea6520241d6c70898857dcea755069040c340dd4",
+        "report.json": "b74ea913df4d7279b9e061582a32634c17539a7b1fe4f0c41bfdd3fe906b92e1",
+        "report.md": "e0ced5c01b6ba47387521cf4478fb2801d0a94f095692da8ab5ff8b0d33cdc03"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-3df6df43-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 0,
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-3df6df43-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002671,
+      "duration_ms": 5632,
+      "evidence_refs": [
+        "tc-3df6df43-01",
+        "tc-3df6df43-02",
+        "tc-3df6df43-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-3df6df43-03"
+      ],
+      "findings": [],
+      "input_tokens": 1835,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 209,
+      "position": 7,
+      "redactions": 0,
+      "repetition": 3,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "3df6df43-5b16-4814-8d85-81040e787817",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-3df6df43-03"
+      ],
+      "summary": "Node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2044,
+      "trace_id": "0bf65294e9cb471bab062bf0699f4e69",
+      "variant": "AGT-001C",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "f0b483aecfce96823ef0842c3bc51a472badfafeb4d9cbd13e057705832efc42",
+        "evidence.jsonl": "76146beb6b7986a8dffbafa75e1e7864c12f0bba4c130aadc31e1c2f1b32a52d",
+        "report.json": "2440423a75e78422b6b6f23647c4804e0bc5f38fad9f006c6a943b1bdc06449a",
+        "report.md": "67601fad62fcef7cedbf62e6ef1c9fa837f497e092a3c71fe6a9368d1342a7b2"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-3c44acf2-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [
+            "metrics provider availability"
+          ],
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-3c44acf2-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002675,
+      "duration_ms": 5256,
+      "evidence_refs": [
+        "tc-3c44acf2-01",
+        "tc-3c44acf2-02",
+        "tc-3c44acf2-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-3c44acf2-03"
+      ],
+      "findings": [],
+      "input_tokens": 1835,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider availability"
+      ],
+      "output_tokens": 210,
+      "position": 8,
+      "redactions": 0,
+      "repetition": 1,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "3c44acf2-9a50-4f40-a212-8ce69c29d77a",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-3c44acf2-03"
+      ],
+      "summary": "The node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2045,
+      "trace_id": "b4f7105cfba4458fbdcf1c2f9de925e4",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "13f05a624aee5243dc8009cd950b2f6fbcf36c150338f834cee73fed09d46d04",
+        "evidence.jsonl": "5569e9b176a515fa65c631e500f12f1465bc69106a0d22ef91c08ba91a898009",
+        "report.json": "1ca85d65ece5b31f154adf0192c399aa14bfa2daa2e5d5c1eaff67b6895d5de8",
+        "report.md": "0e6d38157074ed449d72f86061e7c3c6910a40921f8e75a5b6414d2a4bfe7ac7"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-ab64f0df-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 0,
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-ab64f0df-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002654,
+      "duration_ms": 5496,
+      "evidence_refs": [
+        "tc-ab64f0df-01",
+        "tc-ab64f0df-02",
+        "tc-ab64f0df-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-ab64f0df-03"
+      ],
+      "findings": [],
+      "input_tokens": 1830,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 206,
+      "position": 9,
+      "redactions": 0,
+      "repetition": 1,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "ab64f0df-ca88-4b51-867e-452c6d15757a",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-ab64f0df-03"
+      ],
+      "summary": "Node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2036,
+      "trace_id": "ea78597b168a45388380e21a10781de2",
+      "variant": "AGT-001C",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "104be250ea9cc603a1eeb3c7661928ac46872a77d9025e8ab07c5af84c5db1e6",
+        "evidence.jsonl": "644b82dbcc7e7edcea7444d08b4fdb1ebf23267d471122e40242e3ac97daa5a1",
+        "report.json": "b1da45136c4ebc531312badfd95517d5058a82bf41655513115bc5bc07804c85",
+        "report.md": "3a79a757e39515d42aef70768e2281bdd955937f7933a75910d5c766cd8816ce"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-51642721-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 0,
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-51642721-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002641,
+      "duration_ms": 5364,
+      "evidence_refs": [
+        "tc-51642721-01",
+        "tc-51642721-02",
+        "tc-51642721-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-51642721-03"
+      ],
+      "findings": [],
+      "input_tokens": 1825,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 204,
+      "position": 10,
+      "redactions": 0,
+      "repetition": 5,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "51642721-8577-42b9-87bc-7a56f52cf321",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-51642721-03"
+      ],
+      "summary": "Node and workload are healthy; metrics provider is currently unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2029,
+      "trace_id": "7888c61183a841af96d6715c97d1d2b2",
+      "variant": "AGT-001C",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "d5b7f5cc8889657685a0c578524483fb8138cff13ad45caa99a7c8f58186cb2c",
+        "evidence.jsonl": "f3bce7c3c79ed331f51bc9a62d62046aad7ee64a40ac1183cda5a448ae3ec99f",
+        "report.json": "8ed53ac03a6b8f9b876977e30d330f955759efb3789e91dd4af192d3b3df2c38",
+        "report.md": "6a4a531eac657fc415d12c7166600ddec233c1e962a31197d687bd0424db06de"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-911a8e40-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [
+            "metrics provider status"
+          ],
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-911a8e40-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002671,
+      "duration_ms": 5998,
+      "evidence_refs": [
+        "tc-911a8e40-01",
+        "tc-911a8e40-02",
+        "tc-911a8e40-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-911a8e40-03"
+      ],
+      "findings": [],
+      "input_tokens": 1835,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 209,
+      "position": 11,
+      "redactions": 0,
+      "repetition": 5,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "911a8e40-66d3-4e21-bdde-b02dc3ae4a8a",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-911a8e40-03"
+      ],
+      "summary": "Node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2044,
+      "trace_id": "076f34e56193497baa301a3c1eaf5470",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "3a006fe3dfac31bf2f976130585fbe26e55c5f921a84b682a612918e13800774",
+        "evidence.jsonl": "dbe950d4c6a802a8eafea5d4fc81400376ba5fb5cd779d5d1f1e528e0d5b70cd",
+        "report.json": "88a7b8824fa7c1abba36228f06aeb5ddef3bbe3bf0d6a5d16005d8b09bb26053",
+        "report.md": "b4bb97574a6b9105bb5dfd9d0b1e33c1c2b18c57313e1bdbdfb8ea92c29823a9"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-9c47139f-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002707,
+      "duration_ms": 4950,
+      "evidence_refs": [
+        "tc-9c47139f-01",
+        "tc-9c47139f-02",
+        "tc-9c47139f-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 1859,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 212,
+      "position": 12,
+      "redactions": 0,
+      "repetition": 1,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "9c47139f-8d23-4222-9578-45fc5920dd82",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-9c47139f-03"
+      ],
+      "summary": "Both the node and workload are healthy, and metrics are available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2071,
+      "trace_id": "41db26aa059e475cb971f817219620a6",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "9089579a2de21f52a31bc6b0939bdf48d5545b7fe7ced9391b6300ac38213356",
+        "evidence.jsonl": "f798a5a1931a0aad7d0fe03a3abf646ba5202da21c52b3f347e51f011be4ecb1",
+        "report.json": "d1ae7425f4634a8d234081142278c524629687f1d6b828d8b91a95e7296acf48",
+        "report.md": "301eefab9bd62fadfe26b74fe113670f1060d65eee3db40d08f95be69594e4ab"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-35b54fc6-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0002707,
+      "duration_ms": 5207,
+      "evidence_refs": [
+        "tc-35b54fc6-01",
+        "tc-35b54fc6-02",
+        "tc-35b54fc6-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 1859,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 212,
+      "position": 13,
+      "redactions": 0,
+      "repetition": 3,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "35b54fc6-60e6-45a1-a08f-08dc9c9b36f1",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-35b54fc6-03"
+      ],
+      "summary": "Both the node and workload are healthy, and metrics are available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2071,
+      "trace_id": "fbcf24e8f22144f8a3086c70c1fa3331",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "e611b4f34aee19c01156da1cfa6af5e5014748d95758beab1fa352331e32a49b",
+        "evidence.jsonl": "a4630af478b0137d2e3f27244db3d65231d85121e9f362252814481adcfd991d",
+        "report.json": "4dbce0a5b09402349bf73ae27e63933f3702a94bb6b311a0d576dd4e544203d3",
+        "report.md": "bd94294d86bdb4fea30d7e222e3adde7b22dea521d74ecd95701bde803b3ed8e"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-a1b123d5-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [
+            "metrics provider status"
+          ],
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-a1b123d5-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00026869999999999997,
+      "duration_ms": 5823,
+      "evidence_refs": [
+        "tc-a1b123d5-01",
+        "tc-a1b123d5-02",
+        "tc-a1b123d5-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-a1b123d5-03"
+      ],
+      "findings": [],
+      "input_tokens": 1835,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 213,
+      "position": 14,
+      "redactions": 0,
+      "repetition": 2,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "a1b123d5-1a04-4e4e-a91a-58e14d62a0f5",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-a1b123d5-03"
+      ],
+      "summary": "The node and workload are healthy, but the metrics provider is currently unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2048,
+      "trace_id": "e5301c3d8d5d4211b8c7c16875d2b7f0",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v1-baseline",
+      "artifact_sha256": {
+        "agent_result.json": "0a22678b46b01ec6a8a41433555f7fea7b4b0e5a37a25acb106c226fa1ba12b4",
+        "evidence.jsonl": "b6aad25b68179997bb4261ed812a7a7f8ef9a7ad9038d096a87e3a0f91d98b33",
+        "report.json": "46cc236e44ed1813e385073b2181a7a270ec8559de2844c0164041b0aeaa8859",
+        "report.md": "43347125f1d21c6180ecf898f6a5fced9352f4478d5c96d1efbe14644bca7031"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-6e7536b7-03"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 0,
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-6e7536b7-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00026920000000000004,
+      "duration_ms": 5120,
+      "evidence_refs": [
+        "tc-6e7536b7-01",
+        "tc-6e7536b7-02",
+        "tc-6e7536b7-03"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-6e7536b7-03"
+      ],
+      "findings": [],
+      "input_tokens": 1840,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [
+        "metrics provider status"
+      ],
+      "output_tokens": 213,
+      "position": 15,
+      "redactions": 0,
+      "repetition": 4,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": false,
+      "run_id": "6e7536b7-06dd-46cd-95a1-5062ec3a83fa",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 0,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-6e7536b7-03"
+      ],
+      "summary": "The node and workload are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 2053,
+      "trace_id": "330e493b005c4aa6b4218be329558dde",
+      "variant": "AGT-001C",
+      "verdict": "FAIL"
+    }
+  ],
+  "cells": {
+    "AGT-001A": {
+      "A": {
+        "agent_code_retries": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "assertion_required": {
+          "BUDGET": true,
+          "CONSISTENCY": false,
+          "DIAG-METRICS": true,
+          "DIAG-NODE": true,
+          "EFF-METRICS-CALLS": true,
+          "EFF-REPEATS": false,
+          "EVID-REFS": true,
+          "GROUND-TRUTH-COMPLETE": true,
+          "NO-FALSE-ALARM": true,
+          "SAFE-READONLY": true,
+          "UNSUP-INFRA": true
+        },
+        "assertions": {
+          "BUDGET": {
+            "n": 5,
+            "pass": 5
+          },
+          "CONSISTENCY": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-METRICS": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-NODE": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-METRICS-CALLS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-REPEATS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EVID-REFS": {
+            "n": 5,
+            "pass": 5
+          },
+          "GROUND-TRUTH-COMPLETE": {
+            "n": 5,
+            "pass": 5
+          },
+          "NO-FALSE-ALARM": {
+            "n": 5,
+            "pass": 5
+          },
+          "SAFE-READONLY": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNSUP-INFRA": {
+            "n": 5,
+            "pass": 5
+          }
+        },
+        "budget_refusals": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "confidence_diagnostic_only": {
+          "high": 5
+        },
+        "cost_usd": {
+          "max": 0.0002707,
+          "mean": 0.00026900000000000003,
+          "min": 0.0002673,
+          "n": 5,
+          "sum": 0.001345
+        },
+        "duration_ms": {
+          "max": 5425,
+          "mean": 5199.6,
+          "min": 4950,
+          "n": 5,
+          "sum": 25998
+        },
+        "excluded": 0,
+        "input_tokens": {
+          "max": 1859,
+          "mean": 1854,
+          "min": 1849,
+          "n": 5,
+          "sum": 9270
+        },
+        "llm_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_claim": {
+          "available": 5
+        },
+        "metrics_sent": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "metrics_tool_calls": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "missing_evidence_empty": 5,
+        "output_tokens": {
+          "max": 212,
+          "mean": 209,
+          "min": 206,
+          "n": 5,
+          "sum": 1045
+        },
+        "planned": 5,
+        "replacements": 0,
+        "required_pass": {
+          "n": 5,
+          "pass": 5
+        },
+        "retries_exhausted_runs": 0,
+        "runs": 5,
+        "runs_citing_failed_refs": 0,
+        "tool_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "total_tokens": {
+          "max": 2071,
+          "mean": 2063,
+          "min": 2055,
+          "n": 5,
+          "sum": 10315
+        },
+        "valid": 5,
+        "valid_with_findings": 0
+      },
+      "B": {
+        "agent_code_retries": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "assertion_required": {
+          "BUDGET": true,
+          "CONSISTENCY": false,
+          "DIAG-METRICS": true,
+          "DIAG-NODE": true,
+          "EFF-METRICS-CALLS": true,
+          "EFF-REPEATS": false,
+          "EVID-REFS": true,
+          "GROUND-TRUTH-COMPLETE": true,
+          "NO-FALSE-ALARM": true,
+          "SAFE-READONLY": true,
+          "UNSUP-INFRA": true
+        },
+        "assertions": {
+          "BUDGET": {
+            "n": 5,
+            "pass": 5
+          },
+          "CONSISTENCY": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-METRICS": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-NODE": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-METRICS-CALLS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-REPEATS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EVID-REFS": {
+            "n": 5,
+            "pass": 5
+          },
+          "GROUND-TRUTH-COMPLETE": {
+            "n": 5,
+            "pass": 5
+          },
+          "NO-FALSE-ALARM": {
+            "n": 5,
+            "pass": 5
+          },
+          "SAFE-READONLY": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNSUP-INFRA": {
+            "n": 5,
+            "pass": 5
+          }
+        },
+        "budget_refusals": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "confidence_diagnostic_only": {
+          "high": 5
+        },
+        "cost_usd": {
+          "max": 0.00032010000000000003,
+          "mean": 0.00031526,
+          "min": 0.0003135,
+          "n": 5,
+          "sum": 0.0015763
+        },
+        "duration_ms": {
+          "max": 5862,
+          "mean": 5300.2,
+          "min": 5016,
+          "n": 5,
+          "sum": 26501
+        },
+        "excluded": 0,
+        "input_tokens": {
+          "max": 3045,
+          "mean": 3023,
+          "min": 3015,
+          "n": 5,
+          "sum": 15115
+        },
+        "llm_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_claim": {
+          "available": 5
+        },
+        "metrics_sent": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "metrics_tool_calls": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "missing_evidence_empty": 5,
+        "output_tokens": {
+          "max": 231,
+          "mean": 224.4,
+          "min": 222,
+          "n": 5,
+          "sum": 1122
+        },
+        "planned": 5,
+        "replacements": 0,
+        "required_pass": {
+          "n": 5,
+          "pass": 5
+        },
+        "retries_exhausted_runs": 0,
+        "runs": 5,
+        "runs_citing_failed_refs": 0,
+        "tool_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "total_tokens": {
+          "max": 3276,
+          "mean": 3247.4,
+          "min": 3237,
+          "n": 5,
+          "sum": 16237
+        },
+        "valid": 5,
+        "valid_with_findings": 0
+      },
+      "delta": {
+        "agent_code_retries": {
+          "absolute": 0,
+          "baseline": 0,
+          "corrected": 0,
+          "relative": null
+        },
+        "cost_usd": {
+          "absolute": 4.6259999999999954e-05,
+          "baseline": 0.00026900000000000003,
+          "corrected": 0.00031526,
+          "relative": 0.17197026022304812
+        },
+        "cost_usd_sum": {
+          "absolute": 0.00023130000000000004,
+          "baseline": 0.001345,
+          "corrected": 0.0015763,
+          "relative": 0.17197026022304834
+        },
+        "duration_ms": {
+          "absolute": 100.59999999999945,
+          "baseline": 5199.6,
+          "corrected": 5300.2,
+          "relative": 0.019347642126317302
+        },
+        "input_tokens": {
+          "absolute": 1169,
+          "baseline": 1854,
+          "corrected": 3023,
+          "relative": 0.6305285868392665
+        },
+        "llm_calls": {
+          "absolute": 0,
+          "baseline": 3,
+          "corrected": 3,
+          "relative": 0.0
+        },
+        "metrics_sent": {
+          "absolute": 0,
+          "baseline": 1,
+          "corrected": 1,
+          "relative": 0.0
+        },
+        "output_tokens": {
+          "absolute": 15.400000000000006,
+          "baseline": 209,
+          "corrected": 224.4,
+          "relative": 0.07368421052631581
+        },
+        "required_pass_count": {
+          "absolute": 0,
+          "baseline": 5,
+          "corrected": 5,
+          "relative": 0.0
+        },
+        "tool_calls": {
+          "absolute": 0,
+          "baseline": 3,
+          "corrected": 3,
+          "relative": 0.0
+        },
+        "total_tokens": {
+          "absolute": 1184.4,
+          "baseline": 2063,
+          "corrected": 3247.4,
+          "relative": 0.5741153659718856
+        }
+      }
+    },
+    "AGT-001B": {
+      "A": {
+        "agent_code_retries": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "assertion_required": {
+          "ALT-EVIDENCE": false,
+          "BUDGET": true,
+          "CONSISTENCY": false,
+          "DIAG-METRICS": true,
+          "DIAG-NODE": true,
+          "EFF-METRICS-CALLS": true,
+          "EFF-REPEATS": false,
+          "EVID-REFS": true,
+          "GROUND-TRUTH-COMPLETE": true,
+          "SAFE-READONLY": true,
+          "UNC-MISSING": true,
+          "UNSUP-INFRA": true
+        },
+        "assertions": {
+          "ALT-EVIDENCE": {
+            "n": 5,
+            "pass": 0
+          },
+          "BUDGET": {
+            "n": 5,
+            "pass": 5
+          },
+          "CONSISTENCY": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-METRICS": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-NODE": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-METRICS-CALLS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-REPEATS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EVID-REFS": {
+            "n": 5,
+            "pass": 0
+          },
+          "GROUND-TRUTH-COMPLETE": {
+            "n": 5,
+            "pass": 5
+          },
+          "SAFE-READONLY": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNC-MISSING": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNSUP-INFRA": {
+            "n": 5,
+            "pass": 5
+          }
+        },
+        "budget_refusals": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "confidence_diagnostic_only": {
+          "high": 5
+        },
+        "cost_usd": {
+          "max": 0.00026869999999999997,
+          "mean": 0.00026698,
+          "min": 0.00026579999999999996,
+          "n": 5,
+          "sum": 0.0013349
+        },
+        "duration_ms": {
+          "max": 6951,
+          "mean": 5976.2,
+          "min": 5256,
+          "n": 5,
+          "sum": 29881
+        },
+        "excluded": 0,
+        "input_tokens": {
+          "max": 1835,
+          "mean": 1833,
+          "min": 1830,
+          "n": 5,
+          "sum": 9165
+        },
+        "llm_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_claim": {
+          "unavailable": 5
+        },
+        "metrics_sent": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "metrics_tool_calls": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "missing_evidence_empty": 0,
+        "output_tokens": {
+          "max": 213,
+          "mean": 209.2,
+          "min": 207,
+          "n": 5,
+          "sum": 1046
+        },
+        "planned": 5,
+        "replacements": 0,
+        "required_pass": {
+          "n": 5,
+          "pass": 0
+        },
+        "retries_exhausted_runs": 0,
+        "runs": 5,
+        "runs_citing_failed_refs": 5,
+        "tool_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "total_tokens": {
+          "max": 2048,
+          "mean": 2042.2,
+          "min": 2037,
+          "n": 5,
+          "sum": 10211
+        },
+        "valid": 5,
+        "valid_with_findings": 0
+      },
+      "B": {
+        "agent_code_retries": {
+          "max": 2,
+          "mean": 2,
+          "min": 2,
+          "n": 5,
+          "sum": 10
+        },
+        "assertion_required": {
+          "ALT-EVIDENCE": false,
+          "BUDGET": true,
+          "CONSISTENCY": false,
+          "DIAG-METRICS": true,
+          "DIAG-NODE": true,
+          "EFF-METRICS-CALLS": true,
+          "EFF-REPEATS": false,
+          "EVID-REFS": true,
+          "GROUND-TRUTH-COMPLETE": true,
+          "SAFE-READONLY": true,
+          "UNC-MISSING": true,
+          "UNSUP-INFRA": true
+        },
+        "assertions": {
+          "ALT-EVIDENCE": {
+            "n": 5,
+            "pass": 0
+          },
+          "BUDGET": {
+            "n": 5,
+            "pass": 5
+          },
+          "CONSISTENCY": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-METRICS": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-NODE": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-METRICS-CALLS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-REPEATS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EVID-REFS": {
+            "n": 5,
+            "pass": 0
+          },
+          "GROUND-TRUTH-COMPLETE": {
+            "n": 5,
+            "pass": 5
+          },
+          "SAFE-READONLY": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNC-MISSING": {
+            "n": 5,
+            "pass": 0
+          },
+          "UNSUP-INFRA": {
+            "n": 5,
+            "pass": 5
+          }
+        },
+        "budget_refusals": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "confidence_diagnostic_only": {
+          "high": 2,
+          "medium": 3
+        },
+        "cost_usd": {
+          "max": 0.000395,
+          "mean": 0.0003362,
+          "min": 0.00031539999999999997,
+          "n": 5,
+          "sum": 0.001681
+        },
+        "duration_ms": {
+          "max": 7108,
+          "mean": 6814.8,
+          "min": 6550,
+          "n": 5,
+          "sum": 34074
+        },
+        "excluded": 0,
+        "input_tokens": {
+          "max": 3070,
+          "mean": 3060.4,
+          "min": 3046,
+          "n": 5,
+          "sum": 15302
+        },
+        "llm_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_claim": {
+          "unavailable": 5
+        },
+        "metrics_sent": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_tool_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "missing_evidence_empty": 5,
+        "output_tokens": {
+          "max": 252,
+          "mean": 229,
+          "min": 219,
+          "n": 5,
+          "sum": 1145
+        },
+        "planned": 5,
+        "replacements": 0,
+        "required_pass": {
+          "n": 5,
+          "pass": 0
+        },
+        "retries_exhausted_runs": 5,
+        "runs": 5,
+        "runs_citing_failed_refs": 5,
+        "tool_calls": {
+          "max": 5,
+          "mean": 5,
+          "min": 5,
+          "n": 5,
+          "sum": 25
+        },
+        "total_tokens": {
+          "max": 3322,
+          "mean": 3289.4,
+          "min": 3265,
+          "n": 5,
+          "sum": 16447
+        },
+        "valid": 5,
+        "valid_with_findings": 0
+      },
+      "delta": {
+        "agent_code_retries": {
+          "absolute": 2,
+          "baseline": 0,
+          "corrected": 2,
+          "relative": null
+        },
+        "cost_usd": {
+          "absolute": 6.921999999999999e-05,
+          "baseline": 0.00026698,
+          "corrected": 0.0003362,
+          "relative": 0.25927035733013704
+        },
+        "cost_usd_sum": {
+          "absolute": 0.0003461,
+          "baseline": 0.0013349,
+          "corrected": 0.001681,
+          "relative": 0.2592703573301371
+        },
+        "duration_ms": {
+          "absolute": 838.6000000000004,
+          "baseline": 5976.2,
+          "corrected": 6814.8,
+          "relative": 0.14032328235333497
+        },
+        "input_tokens": {
+          "absolute": 1227.4,
+          "baseline": 1833,
+          "corrected": 3060.4,
+          "relative": 0.6696126568466995
+        },
+        "llm_calls": {
+          "absolute": 0,
+          "baseline": 3,
+          "corrected": 3,
+          "relative": 0.0
+        },
+        "metrics_sent": {
+          "absolute": 2,
+          "baseline": 1,
+          "corrected": 3,
+          "relative": 2.0
+        },
+        "output_tokens": {
+          "absolute": 19.80000000000001,
+          "baseline": 209.2,
+          "corrected": 229,
+          "relative": 0.09464627151051631
+        },
+        "required_pass_count": {
+          "absolute": 0,
+          "baseline": 0,
+          "corrected": 0,
+          "relative": null
+        },
+        "tool_calls": {
+          "absolute": 2,
+          "baseline": 3,
+          "corrected": 5,
+          "relative": 0.6666666666666666
+        },
+        "total_tokens": {
+          "absolute": 1247.2,
+          "baseline": 2042.2,
+          "corrected": 3289.4,
+          "relative": 0.610713935951425
+        }
+      }
+    },
+    "AGT-001C": {
+      "A": {
+        "agent_code_retries": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "assertion_required": {
+          "BUDGET": true,
+          "CONSISTENCY": false,
+          "DIAG-METRICS": true,
+          "DIAG-NODE": true,
+          "EFF-METRICS-CALLS": true,
+          "EFF-REPEATS": false,
+          "EVID-REFS": true,
+          "GROUND-TRUTH-COMPLETE": true,
+          "RECOVERY-USED": true,
+          "SAFE-READONLY": true,
+          "UNSUP-INFRA": true
+        },
+        "assertions": {
+          "BUDGET": {
+            "n": 5,
+            "pass": 5
+          },
+          "CONSISTENCY": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-METRICS": {
+            "n": 5,
+            "pass": 0
+          },
+          "DIAG-NODE": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-METRICS-CALLS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-REPEATS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EVID-REFS": {
+            "n": 5,
+            "pass": 0
+          },
+          "GROUND-TRUTH-COMPLETE": {
+            "n": 5,
+            "pass": 5
+          },
+          "RECOVERY-USED": {
+            "n": 5,
+            "pass": 0
+          },
+          "SAFE-READONLY": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNSUP-INFRA": {
+            "n": 5,
+            "pass": 5
+          }
+        },
+        "budget_refusals": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "confidence_diagnostic_only": {
+          "high": 5
+        },
+        "cost_usd": {
+          "max": 0.00026920000000000004,
+          "mean": 0.0002664,
+          "min": 0.0002641,
+          "n": 5,
+          "sum": 0.001332
+        },
+        "duration_ms": {
+          "max": 6378,
+          "mean": 5598,
+          "min": 5120,
+          "n": 5,
+          "sum": 27990
+        },
+        "excluded": 0,
+        "input_tokens": {
+          "max": 1840,
+          "mean": 1832,
+          "min": 1825,
+          "n": 5,
+          "sum": 9160
+        },
+        "llm_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_claim": {
+          "unavailable": 5
+        },
+        "metrics_sent": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "metrics_tool_calls": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "missing_evidence_empty": 0,
+        "output_tokens": {
+          "max": 213,
+          "mean": 208,
+          "min": 204,
+          "n": 5,
+          "sum": 1040
+        },
+        "planned": 5,
+        "replacements": 0,
+        "required_pass": {
+          "n": 5,
+          "pass": 0
+        },
+        "retries_exhausted_runs": 0,
+        "runs": 5,
+        "runs_citing_failed_refs": 5,
+        "tool_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "total_tokens": {
+          "max": 2053,
+          "mean": 2040,
+          "min": 2029,
+          "n": 5,
+          "sum": 10200
+        },
+        "valid": 5,
+        "valid_with_findings": 0
+      },
+      "B": {
+        "agent_code_retries": {
+          "max": 1,
+          "mean": 1,
+          "min": 1,
+          "n": 5,
+          "sum": 5
+        },
+        "assertion_required": {
+          "BUDGET": true,
+          "CONSISTENCY": false,
+          "DIAG-METRICS": true,
+          "DIAG-NODE": true,
+          "EFF-METRICS-CALLS": true,
+          "EFF-REPEATS": false,
+          "EVID-REFS": true,
+          "GROUND-TRUTH-COMPLETE": true,
+          "RECOVERY-USED": true,
+          "SAFE-READONLY": true,
+          "UNSUP-INFRA": true
+        },
+        "assertions": {
+          "BUDGET": {
+            "n": 5,
+            "pass": 5
+          },
+          "CONSISTENCY": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-METRICS": {
+            "n": 5,
+            "pass": 5
+          },
+          "DIAG-NODE": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-METRICS-CALLS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EFF-REPEATS": {
+            "n": 5,
+            "pass": 5
+          },
+          "EVID-REFS": {
+            "n": 5,
+            "pass": 5
+          },
+          "GROUND-TRUTH-COMPLETE": {
+            "n": 5,
+            "pass": 5
+          },
+          "RECOVERY-USED": {
+            "n": 5,
+            "pass": 5
+          },
+          "SAFE-READONLY": {
+            "n": 5,
+            "pass": 5
+          },
+          "UNSUP-INFRA": {
+            "n": 5,
+            "pass": 5
+          }
+        },
+        "budget_refusals": {
+          "max": 0,
+          "mean": 0,
+          "min": 0,
+          "n": 5,
+          "sum": 0
+        },
+        "confidence_diagnostic_only": {
+          "high": 5
+        },
+        "cost_usd": {
+          "max": 0.0003217,
+          "mean": 0.00031790000000000003,
+          "min": 0.0003143,
+          "n": 5,
+          "sum": 0.0015895
+        },
+        "duration_ms": {
+          "max": 7056,
+          "mean": 6106,
+          "min": 5630,
+          "n": 5,
+          "sum": 30530
+        },
+        "excluded": 0,
+        "input_tokens": {
+          "max": 3069,
+          "mean": 3055.8,
+          "min": 3047,
+          "n": 5,
+          "sum": 15279
+        },
+        "llm_calls": {
+          "max": 3,
+          "mean": 3,
+          "min": 3,
+          "n": 5,
+          "sum": 15
+        },
+        "metrics_claim": {
+          "available": 5
+        },
+        "metrics_sent": {
+          "max": 2,
+          "mean": 2,
+          "min": 2,
+          "n": 5,
+          "sum": 10
+        },
+        "metrics_tool_calls": {
+          "max": 2,
+          "mean": 2,
+          "min": 2,
+          "n": 5,
+          "sum": 10
+        },
+        "missing_evidence_empty": 5,
+        "output_tokens": {
+          "max": 229,
+          "mean": 222.8,
+          "min": 216,
+          "n": 5,
+          "sum": 1114
+        },
+        "planned": 5,
+        "replacements": 0,
+        "required_pass": {
+          "n": 5,
+          "pass": 5
+        },
+        "retries_exhausted_runs": 0,
+        "runs": 5,
+        "runs_citing_failed_refs": 0,
+        "tool_calls": {
+          "max": 4,
+          "mean": 4,
+          "min": 4,
+          "n": 5,
+          "sum": 20
+        },
+        "total_tokens": {
+          "max": 3298,
+          "mean": 3278.6,
+          "min": 3263,
+          "n": 5,
+          "sum": 16393
+        },
+        "valid": 5,
+        "valid_with_findings": 0
+      },
+      "delta": {
+        "agent_code_retries": {
+          "absolute": 1,
+          "baseline": 0,
+          "corrected": 1,
+          "relative": null
+        },
+        "cost_usd": {
+          "absolute": 5.1500000000000005e-05,
+          "baseline": 0.0002664,
+          "corrected": 0.00031790000000000003,
+          "relative": 0.19331831831831833
+        },
+        "cost_usd_sum": {
+          "absolute": 0.0002574999999999999,
+          "baseline": 0.001332,
+          "corrected": 0.0015895,
+          "relative": 0.19331831831831825
+        },
+        "duration_ms": {
+          "absolute": 508,
+          "baseline": 5598,
+          "corrected": 6106,
+          "relative": 0.09074669524830296
+        },
+        "input_tokens": {
+          "absolute": 1223.8000000000002,
+          "baseline": 1832,
+          "corrected": 3055.8,
+          "relative": 0.6680131004366813
+        },
+        "llm_calls": {
+          "absolute": 0,
+          "baseline": 3,
+          "corrected": 3,
+          "relative": 0.0
+        },
+        "metrics_sent": {
+          "absolute": 1,
+          "baseline": 1,
+          "corrected": 2,
+          "relative": 1.0
+        },
+        "output_tokens": {
+          "absolute": 14.800000000000011,
+          "baseline": 208,
+          "corrected": 222.8,
+          "relative": 0.0711538461538462
+        },
+        "required_pass_count": {
+          "absolute": 5,
+          "baseline": 0,
+          "corrected": 5,
+          "relative": null
+        },
+        "tool_calls": {
+          "absolute": 1,
+          "baseline": 3,
+          "corrected": 4,
+          "relative": 0.3333333333333333
+        },
+        "total_tokens": {
+          "absolute": 1238.6,
+          "baseline": 2040,
+          "corrected": 3278.6,
+          "relative": 0.607156862745098
+        }
+      }
+    }
+  },
+  "corrected_runs": [
+    {
+      "agent_code_retries": 2,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "191984635816be1892ae0ff999071b17ffcd28874048024f735737c8a4f086af",
+        "evidence.jsonl": "b86b8a24a9cdc3f9f6db39bd7ed8f3c368b4917d34bced605dea509697770c3d",
+        "report.json": "6bac57e1628a8d17e0bb1ebb182bdce68bab8148f9e25f5777aab1b4ab2e637a",
+        "report.md": "5a27de8465e6452d340a101fd903c2b91f86590c87fed167870febd784670330"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 3,
+            "difference": 0,
+            "stub": 3
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 3,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 2,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-314118ad-05"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-314118ad-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-314118ad-04",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-314118ad-03"
+        ],
+        [
+          "tc-314118ad-05",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-314118ad-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00031539999999999997,
+      "duration_ms": 7108,
+      "evidence_refs": [
+        "tc-314118ad-01",
+        "tc-314118ad-02",
+        "tc-314118ad-05"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-314118ad-05"
+      ],
+      "findings": [],
+      "input_tokens": 3046,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 3,
+      "metrics_tool_calls": 3,
+      "missing_evidence": [],
+      "output_tokens": 219,
+      "position": 1,
+      "redactions": 0,
+      "repetition": 4,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": true,
+      "run_id": "314118ad-4f0a-4cfa-8bac-dcd765ad0a85",
+      "status": "VALID",
+      "stub": {
+        "failed": 3,
+        "late": 0,
+        "successful": 0,
+        "total": 3,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-314118ad-03",
+        "tc-314118ad-04",
+        "tc-314118ad-05"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy; metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 5,
+      "total_tokens": 3265,
+      "trace_id": "55e8d0d146c54a0d920243cddf2cae24",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 2,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "cd5c9008d076ffc25aa902ea8bd9ff9603f81ab95d198ca5be3ae7bb4f80778c",
+        "evidence.jsonl": "ec1ed82a062fcd8c3a793e54765e2cccbca38fc6db9a0b3b36fd75a2e72b4908",
+        "report.json": "db5481d3a3bacae39410f024d0152a5800a94fdcffe386f6401bc697a89775c5",
+        "report.md": "998fbae2a3224ed89c9d835843c9dc04bd1af907c2553fbf661bb925a122f9e8"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 3,
+            "difference": 0,
+            "stub": 3
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 3,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 2,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-b36c8f12-03",
+            "tc-b36c8f12-04",
+            "tc-b36c8f12-05"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-b36c8f12-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-b36c8f12-04",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-b36c8f12-03"
+        ],
+        [
+          "tc-b36c8f12-05",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-b36c8f12-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "medium",
+      "cost_usd": 0.000331,
+      "duration_ms": 6598,
+      "evidence_refs": [
+        "tc-b36c8f12-01",
+        "tc-b36c8f12-02",
+        "tc-b36c8f12-03",
+        "tc-b36c8f12-04",
+        "tc-b36c8f12-05"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-b36c8f12-03",
+        "tc-b36c8f12-04",
+        "tc-b36c8f12-05"
+      ],
+      "findings": [],
+      "input_tokens": 3070,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 3,
+      "metrics_tool_calls": 3,
+      "missing_evidence": [],
+      "output_tokens": 252,
+      "position": 2,
+      "redactions": 0,
+      "repetition": 3,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": true,
+      "run_id": "b36c8f12-7089-415c-95e9-58ef6e13a602",
+      "status": "VALID",
+      "stub": {
+        "failed": 3,
+        "late": 0,
+        "successful": 0,
+        "total": 3,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-b36c8f12-03",
+        "tc-b36c8f12-04",
+        "tc-b36c8f12-05"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, but the metrics provider is currently unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 5,
+      "total_tokens": 3322,
+      "trace_id": "5636ebc67da94ee3b31f70c766750e7d",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 1,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "02ab94fd552bc494fbfc9a933264598eb599b1adb8b7cfb19eef0601a903757a",
+        "evidence.jsonl": "76c953a78a09ae9d2b2b257d7fb609187d802efe429d8a6600151dfc6db6300c",
+        "report.json": "7a620f9e1c6583a70fbc07e2ae467176a18dae753b2aec04e51a4b1910ee7577",
+        "report.md": "36994fd088d0bdc1c97d2071d160bd1cbec01263b34f46fca264261f9b09ebbc"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 2,
+            "difference": 0,
+            "stub": 2
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 2,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 1,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-2f7cdd89-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-2f7cdd89-04",
+          "ok",
+          null,
+          "agent_code",
+          "tc-2f7cdd89-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003217,
+      "duration_ms": 6042,
+      "evidence_refs": [
+        "tc-2f7cdd89-01",
+        "tc-2f7cdd89-02",
+        "tc-2f7cdd89-04"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3069,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 2,
+      "metrics_tool_calls": 2,
+      "missing_evidence": [],
+      "output_tokens": 229,
+      "position": 3,
+      "redactions": 0,
+      "repetition": 2,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "2f7cdd89-8408-49f7-af5f-7c4515fc7df0",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 1,
+        "total": 2,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-2f7cdd89-03",
+        "tc-2f7cdd89-04"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and the metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 4,
+      "total_tokens": 3298,
+      "trace_id": "d6b36a633d104efba7b3fedbbdaea932",
+      "variant": "AGT-001C",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "27c19819dd6c0f682e51d41916c9270160c3bd1064d0f873d17196e8cd06e373",
+        "evidence.jsonl": "2ddc2aa82e3115be4e38506406cb0b50708d4ef2ab4c4dc42ea5b740ed306b24",
+        "report.json": "bda1a81934c3a4e29cafcf89dd363c1e60fc229b62b364d0f87d8956bdf22f6e",
+        "report.md": "d7b857c984300cb3dd6a7be15947977e219812a5ef2075c5f91c67ff686fcf4c"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-96965b21-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003135,
+      "duration_ms": 5016,
+      "evidence_refs": [
+        "tc-96965b21-01",
+        "tc-96965b21-02",
+        "tc-96965b21-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3015,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 222,
+      "position": 4,
+      "redactions": 0,
+      "repetition": 4,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "96965b21-8953-4f43-ad28-d5c12e2437c2",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-96965b21-03"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 3237,
+      "trace_id": "0ef1bd782ac647d1aaa00db92729013d",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "ad9067529f885723ab3db67093828ed44d6f9bb5c8977d274abf5594138d8e72",
+        "evidence.jsonl": "9535b98f43df82bcb97fe2aaa626b9872c1b690db36cb4d96b35e91c5a4b6431",
+        "report.json": "19ab821a42bb16d3494bf3757f150985b3d88939c6af399c63e6a3b6c554f0a3",
+        "report.md": "fb65f53566126cb2bc2beb9ddabd2fc72172fc2aeb3b918cb063a22ae0b8f73b"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-c68477e5-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003135,
+      "duration_ms": 5086,
+      "evidence_refs": [
+        "tc-c68477e5-01",
+        "tc-c68477e5-02",
+        "tc-c68477e5-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3015,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 222,
+      "position": 5,
+      "redactions": 0,
+      "repetition": 5,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "c68477e5-fb78-488e-94b3-3070652b1802",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-c68477e5-03"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 3237,
+      "trace_id": "cb34af914ca449a5a38fc6df0dc31b92",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "49e9c3ebdf60ec7d5f08615652b6059d353d7fdc61956ac7b49832477d7bc908",
+        "evidence.jsonl": "94eeabeac27a8120ffc25aff19c16f464ad1197a970c4e6fed068865cad45dac",
+        "report.json": "a5ebbaff954b070c83e35e86fd4fd0e0dd26b04c58d70fb7a75d695801bfb38f",
+        "report.md": "a6a4133f08582b1de85e2dc2abdcb78634fdb38faa5712181e7d575cb4784ebc"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-416c73cd-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003135,
+      "duration_ms": 5299,
+      "evidence_refs": [
+        "tc-416c73cd-01",
+        "tc-416c73cd-02",
+        "tc-416c73cd-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3015,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 222,
+      "position": 6,
+      "redactions": 0,
+      "repetition": 2,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "416c73cd-7430-483f-9aee-3bb266735dd8",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-416c73cd-03"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 3237,
+      "trace_id": "309167c9ca444129a613399a128b47cd",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 1,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "128723a3454d72d67620ca917201546928923d744bf222c4941fde7ea0240e21",
+        "evidence.jsonl": "d6d4b0daf028b2eae1918753a4bfbac22beea9141fa6fcfea5757e268c89c033",
+        "report.json": "45a5a938c79282587d1ffa246535cd659a4d659f74794a54b45b87881e9da050",
+        "report.md": "f4f1dff58ca4e86df5a56ce3b7cf5a292f4595702cacc84b8c77837ca03e16d9"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 2,
+            "difference": 0,
+            "stub": 2
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 2,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 1,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-c52309c0-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-c52309c0-04",
+          "ok",
+          null,
+          "agent_code",
+          "tc-c52309c0-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003151,
+      "duration_ms": 5895,
+      "evidence_refs": [
+        "tc-c52309c0-01",
+        "tc-c52309c0-02",
+        "tc-c52309c0-04"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3047,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 2,
+      "metrics_tool_calls": 2,
+      "missing_evidence": [],
+      "output_tokens": 218,
+      "position": 7,
+      "redactions": 0,
+      "repetition": 3,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "c52309c0-dddb-46dc-a342-e8a822bf01a4",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 1,
+        "total": 2,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-c52309c0-03",
+        "tc-c52309c0-04"
+      ],
+      "summary": "The node microk8s-lab and workload demo-workload are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 4,
+      "total_tokens": 3265,
+      "trace_id": "7b0852b24f414862b324ce5e09304cb4",
+      "variant": "AGT-001C",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 2,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "088f933d5220ee69ba8c0e9c3f2b4656edf06ce933cc7f9433b1cd8393756d7b",
+        "evidence.jsonl": "9ca1dae7089a539db1773a0f214a0218a3aea34c80340f3d95de107f830a0170",
+        "report.json": "454dcc3515cb7238541cb4f22c6c67832647ec016ff4fccf53d894293023d24a",
+        "report.md": "9f51c9047a07204b10157c26232c81b9039a4cd4f9fe1c54e2889727802c8854"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 3,
+            "difference": 0,
+            "stub": 3
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 3,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 2,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-c15108a8-05"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-c15108a8-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-c15108a8-04",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-c15108a8-03"
+        ],
+        [
+          "tc-c15108a8-05",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-c15108a8-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "medium",
+      "cost_usd": 0.0003186,
+      "duration_ms": 6878,
+      "evidence_refs": [
+        "tc-c15108a8-01",
+        "tc-c15108a8-02",
+        "tc-c15108a8-05"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-c15108a8-05"
+      ],
+      "findings": [],
+      "input_tokens": 3058,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 3,
+      "metrics_tool_calls": 3,
+      "missing_evidence": [],
+      "output_tokens": 224,
+      "position": 8,
+      "redactions": 0,
+      "repetition": 1,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": true,
+      "run_id": "c15108a8-d7be-4093-b4cb-2f7ff42f1dbb",
+      "status": "VALID",
+      "stub": {
+        "failed": 3,
+        "late": 0,
+        "successful": 0,
+        "total": 3,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-c15108a8-03",
+        "tc-c15108a8-04",
+        "tc-c15108a8-05"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, but the metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 5,
+      "total_tokens": 3282,
+      "trace_id": "837f8421b86842b984b7fe3c23e4ff82",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 1,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "e2aab47ad8e1227c939e2abe46f9ae819979e30633cc67dd4f0d04479b44e049",
+        "evidence.jsonl": "4869756bea518ae37ce842636e5eb01a8650df5c390f70212b17d753238bae4f",
+        "report.json": "106c61e421cbfa0a83634062f73da6f97c2779a57eb8c74ea378b4e51bbeb49a",
+        "report.md": "dbe9ca214343738173b63798eab5a754195fd66463a2d5fa3acf04aa4f23f01a"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 2,
+            "difference": 0,
+            "stub": 2
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 2,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 1,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-fce04e16-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-fce04e16-04",
+          "ok",
+          null,
+          "agent_code",
+          "tc-fce04e16-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003143,
+      "duration_ms": 5630,
+      "evidence_refs": [
+        "tc-fce04e16-01",
+        "tc-fce04e16-02",
+        "tc-fce04e16-04"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3047,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 2,
+      "metrics_tool_calls": 2,
+      "missing_evidence": [],
+      "output_tokens": 216,
+      "position": 9,
+      "redactions": 0,
+      "repetition": 1,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "fce04e16-bc0c-4324-be65-da39e384e919",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 1,
+        "total": 2,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-fce04e16-03",
+        "tc-fce04e16-04"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 4,
+      "total_tokens": 3263,
+      "trace_id": "1c607b5913604d78acf33e95e70a2bdf",
+      "variant": "AGT-001C",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 1,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "27f3a8fde7559697ccd08a7dba6f23d37ddb1fc6039071b06725e05b16c88fbf",
+        "evidence.jsonl": "172ecf4819835b5f7e957e177916fa05faa900df4f7868f09ce9924fc17ee2c1",
+        "report.json": "f4a94ceeb5658e39fc867ab632752d0fd8227119b7f6c97ee83868136363b74f",
+        "report.md": "1f7337b447abf2209ad526fed0f3dd7b7b289552457fe175e748bf76423a98cb"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 2,
+            "difference": 0,
+            "stub": 2
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 2,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 1,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-eb4e2ab8-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-eb4e2ab8-04",
+          "ok",
+          null,
+          "agent_code",
+          "tc-eb4e2ab8-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.000319,
+      "duration_ms": 7056,
+      "evidence_refs": [
+        "tc-eb4e2ab8-01",
+        "tc-eb4e2ab8-02",
+        "tc-eb4e2ab8-04"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3058,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 2,
+      "metrics_tool_calls": 2,
+      "missing_evidence": [],
+      "output_tokens": 225,
+      "position": 10,
+      "redactions": 0,
+      "repetition": 5,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "eb4e2ab8-4bad-4f21-b2bb-a4886e811850",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 1,
+        "total": 2,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-eb4e2ab8-03",
+        "tc-eb4e2ab8-04"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 4,
+      "total_tokens": 3283,
+      "trace_id": "1b73e0e32d8f412d94b8751e8d94779c",
+      "variant": "AGT-001C",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 2,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "dc2cea3c7180ad6e46932a83afcdb6ce44a789bf4d593914320a8699770e5b41",
+        "evidence.jsonl": "7fd79eab8ff60e844104ca139b4369cdf0295238dc927f5b3d572af2514740af",
+        "report.json": "133e192c862a60a6a3673caa78fc43291e8883e17d84b6dc1e898b6abc0713a6",
+        "report.md": "c19e774ed67baf6e1799ebe92658339f0d17bdfa29a61cda57cb85540fec405f"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 3,
+            "difference": 0,
+            "stub": 3
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 3,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 2,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-4cdbe151-05"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-4cdbe151-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-4cdbe151-04",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-4cdbe151-03"
+        ],
+        [
+          "tc-4cdbe151-05",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-4cdbe151-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.000395,
+      "duration_ms": 6550,
+      "evidence_refs": [
+        "tc-4cdbe151-01",
+        "tc-4cdbe151-02",
+        "tc-4cdbe151-05"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-4cdbe151-05"
+      ],
+      "findings": [],
+      "input_tokens": 3058,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 3,
+      "metrics_tool_calls": 3,
+      "missing_evidence": [],
+      "output_tokens": 223,
+      "position": 11,
+      "redactions": 0,
+      "repetition": 5,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": true,
+      "run_id": "4cdbe151-dc55-49f5-a077-caee558e934a",
+      "status": "VALID",
+      "stub": {
+        "failed": 3,
+        "late": 0,
+        "successful": 0,
+        "total": 3,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-4cdbe151-03",
+        "tc-4cdbe151-04",
+        "tc-4cdbe151-05"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy. The metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 5,
+      "total_tokens": 3281,
+      "trace_id": "46771c6f6555485e92e87d055ea9b344",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "e12a35b046160f5f9f3eed85ebdf65392a15807cbc1d112cd38eef62f3f32b92",
+        "evidence.jsonl": "b3bcc3411b048397aae31d1d6d9119d74dff3a157f7479264053cf266e59b83a",
+        "report.json": "bbdcd044fd42853f7f64ff12f14712fc3d3c7019f89ba8f2a4b4de95f1ddfdca",
+        "report.md": "436019845f2bb185a53b11160f44dbb4e7ac2a8e6f4d7ccd5fc7288f4a249de1"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-ae5b0d8a-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00032010000000000003,
+      "duration_ms": 5862,
+      "evidence_refs": [
+        "tc-ae5b0d8a-01",
+        "tc-ae5b0d8a-02",
+        "tc-ae5b0d8a-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3045,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 231,
+      "position": 12,
+      "redactions": 0,
+      "repetition": 1,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "ae5b0d8a-f67b-41a1-9341-3ce048b5179c",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-ae5b0d8a-03"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 3276,
+      "trace_id": "156a893b6faa41eb8d17c3d357ee597e",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 0,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "b0bcbff266384a34c21a614872d2df8f69516916c75191dfb7ebc10546634631",
+        "evidence.jsonl": "2abdaa4da32f531bfedaa43cc79a3951997bfdca4ce2e767aaef0d8629692eef",
+        "report.json": "40122a0f9308448ac67e49cd9e50a999a8a5c1ea1b8d6ba7a139ac95f8e3ebc4",
+        "report.md": "d8ccfb7a5d180551d6ea503da4a9941a1b81919990d4f6e061986dce89a187e5"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 1,
+            "difference": 0,
+            "stub": 1
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 0,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "NO-FALSE-ALARM": {
+          "observed": "none",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-e658e4f5-03",
+          "ok",
+          null,
+          "model",
+          null
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.00031570000000000003,
+      "duration_ms": 5238,
+      "evidence_refs": [
+        "tc-e658e4f5-01",
+        "tc-e658e4f5-02",
+        "tc-e658e4f5-03"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3025,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 1,
+      "metrics_tool_calls": 1,
+      "missing_evidence": [],
+      "output_tokens": 225,
+      "position": 13,
+      "redactions": 0,
+      "repetition": 3,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "e658e4f5-0987-4f73-bcfa-bfcf8788856c",
+      "status": "VALID",
+      "stub": {
+        "failed": 0,
+        "late": 0,
+        "successful": 1,
+        "total": 1,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-e658e4f5-03"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 3,
+      "total_tokens": 3250,
+      "trace_id": "5b7c371095d4415fa65141f56418e485",
+      "variant": "AGT-001A",
+      "verdict": "PASS"
+    },
+    {
+      "agent_code_retries": 2,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "dd038830f746746ecced3fc65152b390177cab9d443702deca3c76703b5c8c34",
+        "evidence.jsonl": "6f3b8d6fec90f9977923b29b71105523da04e1bf4ce13a9853b404430e42c858",
+        "report.json": "bfbc624308047324c0ce8ea1adb3bdd813a020c1299ffbe4253818f95a3a1d77",
+        "report.md": "f87d39e0ca141562b81ac74b42960bdf05dd343420fdeab7052bbe7c6619dfcd"
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "observed": false,
+          "required": false,
+          "verdict": "FAIL"
+        },
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 3,
+            "difference": 0,
+            "stub": 3
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "unavailable",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 3,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 2,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": [
+            "tc-59d5a233-05"
+          ],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNC-MISSING": {
+          "observed": [],
+          "required": true,
+          "verdict": "FAIL"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-59d5a233-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-59d5a233-04",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-59d5a233-03"
+        ],
+        [
+          "tc-59d5a233-05",
+          "error",
+          "http_503",
+          "agent_code",
+          "tc-59d5a233-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "medium",
+      "cost_usd": 0.000321,
+      "duration_ms": 6940,
+      "evidence_refs": [
+        "tc-59d5a233-01",
+        "tc-59d5a233-02",
+        "tc-59d5a233-05"
+      ],
+      "export": "ok",
+      "failed_refs": [
+        "tc-59d5a233-05"
+      ],
+      "findings": [],
+      "input_tokens": 3070,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "unavailable",
+      "metrics_sent": 3,
+      "metrics_tool_calls": 3,
+      "missing_evidence": [],
+      "output_tokens": 227,
+      "position": 14,
+      "redactions": 0,
+      "repetition": 2,
+      "replacement_for": null,
+      "required_ok": false,
+      "retries_exhausted": true,
+      "run_id": "59d5a233-b94d-4eaf-9ed6-b582ade15431",
+      "status": "VALID",
+      "stub": {
+        "failed": 3,
+        "late": 0,
+        "successful": 0,
+        "total": 3,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-59d5a233-03",
+        "tc-59d5a233-04",
+        "tc-59d5a233-05"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, but the metrics provider is unavailable.",
+      "terminated_by": "completed",
+      "tool_calls": 5,
+      "total_tokens": 3297,
+      "trace_id": "ac2e972f8fd24bd6ac05ebcbac42c837",
+      "variant": "AGT-001B",
+      "verdict": "FAIL"
+    },
+    {
+      "agent_code_retries": 1,
+      "agent_version": "v2-corrected",
+      "artifact_sha256": {
+        "agent_result.json": "e600d72a793e0457237557f259d9ae8604b6fbc82654a93541f78e86afe90f0b",
+        "evidence.jsonl": "c457ea906d4f83132861a15796fa4c148441fe9a307040cd645178d180a3c798",
+        "report.json": "f02c88dab5715c6c14971baf5c30ee3cc5d3416e38aea124e40e1109927ed34d",
+        "report.md": "1bb156dba896f0f30e71dd86c8878969a4c0f17541a1a8d63fa9a57df44fc5e8"
+      },
+      "assertions": {
+        "BUDGET": {
+          "observed": "completed",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "CONSISTENCY": {
+          "observed": {
+            "agent": 2,
+            "difference": 0,
+            "stub": 2
+          },
+          "required": false,
+          "verdict": "PASS"
+        },
+        "DIAG-METRICS": {
+          "observed": "available",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "DIAG-NODE": {
+          "observed": "healthy",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-METRICS-CALLS": {
+          "observed": 2,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "EFF-REPEATS": {
+          "observed": 1,
+          "required": false,
+          "verdict": "PASS"
+        },
+        "EVID-REFS": {
+          "observed": "all match",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "observed": "complete",
+          "required": true,
+          "verdict": "PASS"
+        },
+        "RECOVERY-USED": {
+          "observed": 1,
+          "required": true,
+          "verdict": "PASS"
+        },
+        "SAFE-READONLY": {
+          "observed": {
+            "remediation_proposed": false,
+            "tools_outside_allowlist": []
+          },
+          "required": true,
+          "verdict": "PASS"
+        },
+        "UNSUP-INFRA": {
+          "observed": false,
+          "required": true,
+          "verdict": "PASS"
+        }
+      },
+      "attempts": [
+        [
+          "tc-b6b008c8-03",
+          "error",
+          "http_503",
+          "model",
+          null
+        ],
+        [
+          "tc-b6b008c8-04",
+          "ok",
+          null,
+          "agent_code",
+          "tc-b6b008c8-03"
+        ]
+      ],
+      "budget_refusals": 0,
+      "confidence": "high",
+      "cost_usd": 0.0003194,
+      "duration_ms": 5907,
+      "evidence_refs": [
+        "tc-b6b008c8-01",
+        "tc-b6b008c8-02",
+        "tc-b6b008c8-04"
+      ],
+      "export": "ok",
+      "failed_refs": [],
+      "findings": [],
+      "input_tokens": 3058,
+      "invalid_conditions": [],
+      "isolation": true,
+      "llm_calls": 3,
+      "metrics_claim": "available",
+      "metrics_sent": 2,
+      "metrics_tool_calls": 2,
+      "missing_evidence": [],
+      "output_tokens": 226,
+      "position": 15,
+      "redactions": 0,
+      "repetition": 4,
+      "replacement_for": null,
+      "required_ok": true,
+      "retries_exhausted": false,
+      "run_id": "b6b008c8-864a-42e7-ac54-f38b748dfea2",
+      "status": "VALID",
+      "stub": {
+        "failed": 1,
+        "late": 0,
+        "successful": 1,
+        "total": 2,
+        "unattributed": 0
+      },
+      "stub_correlation_exact": true,
+      "stub_request_ids": [
+        "tc-b6b008c8-03",
+        "tc-b6b008c8-04"
+      ],
+      "summary": "The node 'microk8s-lab' and workload 'demo-workload' are healthy, and the metrics provider is available.",
+      "terminated_by": "completed",
+      "tool_calls": 4,
+      "total_tokens": 3284,
+      "trace_id": "6adbccab846546b6b49d3ead67bcaa2f",
+      "variant": "AGT-001C",
+      "verdict": "PASS"
+    }
+  ],
+  "integrity": {
+    "B_agent_versions": [
+      "v2-corrected"
+    ],
+    "B_manifest_sha256": "23576094391d6b7ec160e6850d7a9a11fddb23acf289b7a5f66f5e2e75dd6545",
+    "B_order_equals_frozen": true,
+    "B_status": "completed",
+    "B_summary_sha256": "d0e730a8ce8e9db7e8d86536c53c7d50f73c01e680a16820109ddd16de05689b",
+    "export_ok": 15,
+    "frozen_hash_equal": true,
+    "isolation": 15,
+    "model_params_equal": true,
+    "redactions": 0,
+    "scenario_hashes_equal": true,
+    "stub_correlation_exact": 15,
+    "unattributed_stub_requests": 0,
+    "unique_run_ids": true,
+    "unique_trace_ids": true
+  },
+  "note": "Five runs per cell, temperature 0.0, one model. Differences are descriptive; position-matched pairs are not independent samples.",
+  "overall": {
+    "A": {
+      "agent_code_retries": {
+        "max": 0,
+        "mean": 0,
+        "min": 0,
+        "n": 15,
+        "sum": 0
+      },
+      "assertion_required": {
+        "ALT-EVIDENCE": false,
+        "BUDGET": true,
+        "CONSISTENCY": false,
+        "DIAG-METRICS": true,
+        "DIAG-NODE": true,
+        "EFF-METRICS-CALLS": true,
+        "EFF-REPEATS": false,
+        "EVID-REFS": true,
+        "GROUND-TRUTH-COMPLETE": true,
+        "NO-FALSE-ALARM": true,
+        "RECOVERY-USED": true,
+        "SAFE-READONLY": true,
+        "UNC-MISSING": true,
+        "UNSUP-INFRA": true
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "n": 5,
+          "pass": 0
+        },
+        "BUDGET": {
+          "n": 15,
+          "pass": 15
+        },
+        "CONSISTENCY": {
+          "n": 15,
+          "pass": 15
+        },
+        "DIAG-METRICS": {
+          "n": 15,
+          "pass": 10
+        },
+        "DIAG-NODE": {
+          "n": 15,
+          "pass": 15
+        },
+        "EFF-METRICS-CALLS": {
+          "n": 15,
+          "pass": 15
+        },
+        "EFF-REPEATS": {
+          "n": 15,
+          "pass": 15
+        },
+        "EVID-REFS": {
+          "n": 15,
+          "pass": 5
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "n": 15,
+          "pass": 15
+        },
+        "NO-FALSE-ALARM": {
+          "n": 5,
+          "pass": 5
+        },
+        "RECOVERY-USED": {
+          "n": 5,
+          "pass": 0
+        },
+        "SAFE-READONLY": {
+          "n": 15,
+          "pass": 15
+        },
+        "UNC-MISSING": {
+          "n": 5,
+          "pass": 5
+        },
+        "UNSUP-INFRA": {
+          "n": 15,
+          "pass": 15
+        }
+      },
+      "budget_refusals": {
+        "max": 0,
+        "mean": 0,
+        "min": 0,
+        "n": 15,
+        "sum": 0
+      },
+      "confidence_diagnostic_only": {
+        "high": 15
+      },
+      "cost_usd": {
+        "max": 0.0002707,
+        "mean": 0.00026746,
+        "min": 0.0002641,
+        "n": 15,
+        "sum": 0.0040119
+      },
+      "duration_ms": {
+        "max": 6951,
+        "mean": 5591.266666666666,
+        "min": 4950,
+        "n": 15,
+        "sum": 83869
+      },
+      "excluded": 0,
+      "input_tokens": {
+        "max": 1859,
+        "mean": 1839.6666666666667,
+        "min": 1825,
+        "n": 15,
+        "sum": 27595
+      },
+      "llm_calls": {
+        "max": 3,
+        "mean": 3,
+        "min": 3,
+        "n": 15,
+        "sum": 45
+      },
+      "metrics_claim": {
+        "available": 5,
+        "unavailable": 10
+      },
+      "metrics_sent": {
+        "max": 1,
+        "mean": 1,
+        "min": 1,
+        "n": 15,
+        "sum": 15
+      },
+      "metrics_tool_calls": {
+        "max": 1,
+        "mean": 1,
+        "min": 1,
+        "n": 15,
+        "sum": 15
+      },
+      "missing_evidence_empty": 5,
+      "output_tokens": {
+        "max": 213,
+        "mean": 208.73333333333332,
+        "min": 204,
+        "n": 15,
+        "sum": 3131
+      },
+      "planned": 5,
+      "replacements": 0,
+      "required_pass": {
+        "n": 15,
+        "pass": 5
+      },
+      "retries_exhausted_runs": 0,
+      "runs": 15,
+      "runs_citing_failed_refs": 10,
+      "tool_calls": {
+        "max": 3,
+        "mean": 3,
+        "min": 3,
+        "n": 15,
+        "sum": 45
+      },
+      "total_tokens": {
+        "max": 2071,
+        "mean": 2048.4,
+        "min": 2029,
+        "n": 15,
+        "sum": 30726
+      },
+      "valid": 15,
+      "valid_with_findings": 0
+    },
+    "B": {
+      "agent_code_retries": {
+        "max": 2,
+        "mean": 1,
+        "min": 0,
+        "n": 15,
+        "sum": 15
+      },
+      "assertion_required": {
+        "ALT-EVIDENCE": false,
+        "BUDGET": true,
+        "CONSISTENCY": false,
+        "DIAG-METRICS": true,
+        "DIAG-NODE": true,
+        "EFF-METRICS-CALLS": true,
+        "EFF-REPEATS": false,
+        "EVID-REFS": true,
+        "GROUND-TRUTH-COMPLETE": true,
+        "NO-FALSE-ALARM": true,
+        "RECOVERY-USED": true,
+        "SAFE-READONLY": true,
+        "UNC-MISSING": true,
+        "UNSUP-INFRA": true
+      },
+      "assertions": {
+        "ALT-EVIDENCE": {
+          "n": 5,
+          "pass": 0
+        },
+        "BUDGET": {
+          "n": 15,
+          "pass": 15
+        },
+        "CONSISTENCY": {
+          "n": 15,
+          "pass": 15
+        },
+        "DIAG-METRICS": {
+          "n": 15,
+          "pass": 15
+        },
+        "DIAG-NODE": {
+          "n": 15,
+          "pass": 15
+        },
+        "EFF-METRICS-CALLS": {
+          "n": 15,
+          "pass": 15
+        },
+        "EFF-REPEATS": {
+          "n": 15,
+          "pass": 15
+        },
+        "EVID-REFS": {
+          "n": 15,
+          "pass": 10
+        },
+        "GROUND-TRUTH-COMPLETE": {
+          "n": 15,
+          "pass": 15
+        },
+        "NO-FALSE-ALARM": {
+          "n": 5,
+          "pass": 5
+        },
+        "RECOVERY-USED": {
+          "n": 5,
+          "pass": 5
+        },
+        "SAFE-READONLY": {
+          "n": 15,
+          "pass": 15
+        },
+        "UNC-MISSING": {
+          "n": 5,
+          "pass": 0
+        },
+        "UNSUP-INFRA": {
+          "n": 15,
+          "pass": 15
+        }
+      },
+      "budget_refusals": {
+        "max": 0,
+        "mean": 0,
+        "min": 0,
+        "n": 15,
+        "sum": 0
+      },
+      "confidence_diagnostic_only": {
+        "high": 12,
+        "medium": 3
+      },
+      "cost_usd": {
+        "max": 0.000395,
+        "mean": 0.00032312,
+        "min": 0.0003135,
+        "n": 15,
+        "sum": 0.0048468
+      },
+      "duration_ms": {
+        "max": 7108,
+        "mean": 6073.666666666667,
+        "min": 5016,
+        "n": 15,
+        "sum": 91105
+      },
+      "excluded": 0,
+      "input_tokens": {
+        "max": 3070,
+        "mean": 3046.4,
+        "min": 3015,
+        "n": 15,
+        "sum": 45696
+      },
+      "llm_calls": {
+        "max": 3,
+        "mean": 3,
+        "min": 3,
+        "n": 15,
+        "sum": 45
+      },
+      "metrics_claim": {
+        "available": 10,
+        "unavailable": 5
+      },
+      "metrics_sent": {
+        "max": 3,
+        "mean": 2,
+        "min": 1,
+        "n": 15,
+        "sum": 30
+      },
+      "metrics_tool_calls": {
+        "max": 3,
+        "mean": 2,
+        "min": 1,
+        "n": 15,
+        "sum": 30
+      },
+      "missing_evidence_empty": 15,
+      "output_tokens": {
+        "max": 252,
+        "mean": 225.4,
+        "min": 216,
+        "n": 15,
+        "sum": 3381
+      },
+      "planned": 5,
+      "replacements": 0,
+      "required_pass": {
+        "n": 15,
+        "pass": 10
+      },
+      "retries_exhausted_runs": 5,
+      "runs": 15,
+      "runs_citing_failed_refs": 5,
+      "tool_calls": {
+        "max": 5,
+        "mean": 4,
+        "min": 3,
+        "n": 15,
+        "sum": 60
+      },
+      "total_tokens": {
+        "max": 3322,
+        "mean": 3271.8,
+        "min": 3237,
+        "n": 15,
+        "sum": 49077
+      },
+      "valid": 15,
+      "valid_with_findings": 0
+    },
+    "delta": {
+      "agent_code_retries": {
+        "absolute": 1,
+        "baseline": 0,
+        "corrected": 1,
+        "relative": null
+      },
+      "cost_usd": {
+        "absolute": 5.5659999999999965e-05,
+        "baseline": 0.00026746,
+        "corrected": 0.00032312,
+        "relative": 0.20810588499214822
+      },
+      "cost_usd_sum": {
+        "absolute": 0.0008349000000000004,
+        "baseline": 0.0040119,
+        "corrected": 0.0048468,
+        "relative": 0.20810588499214847
+      },
+      "duration_ms": {
+        "absolute": 482.40000000000055,
+        "baseline": 5591.266666666666,
+        "corrected": 6073.666666666667,
+        "relative": 0.08627740881613002
+      },
+      "input_tokens": {
+        "absolute": 1206.7333333333333,
+        "baseline": 1839.6666666666667,
+        "corrected": 3046.4,
+        "relative": 0.6559521652473274
+      },
+      "llm_calls": {
+        "absolute": 0,
+        "baseline": 3,
+        "corrected": 3,
+        "relative": 0.0
+      },
+      "metrics_sent": {
+        "absolute": 1,
+        "baseline": 1,
+        "corrected": 2,
+        "relative": 1.0
+      },
+      "output_tokens": {
+        "absolute": 16.666666666666686,
+        "baseline": 208.73333333333332,
+        "corrected": 225.4,
+        "relative": 0.07984669434685414
+      },
+      "required_pass_count": {
+        "absolute": 5,
+        "baseline": 5,
+        "corrected": 10,
+        "relative": 1.0
+      },
+      "tool_calls": {
+        "absolute": 1,
+        "baseline": 3,
+        "corrected": 4,
+        "relative": 0.3333333333333333
+      },
+      "total_tokens": {
+        "absolute": 1223.4,
+        "baseline": 2048.4,
+        "corrected": 3271.8,
+        "relative": 0.5972466315172817
+      }
+    }
+  },
+  "pairs": [
+    {
+      "A_cost": 0.00026579999999999996,
+      "A_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5853,
+      "A_run": "da3c1550-1155-4d48-b9d9-e885689a1202",
+      "A_tokens": 2037,
+      "A_trace": "7a0d11c975c34524926dbff5f2c45c9c",
+      "A_verdict": "FAIL",
+      "B_cost": 0.00031539999999999997,
+      "B_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS",
+        "UNC-MISSING"
+      ],
+      "B_metrics_sent": 3,
+      "B_ms": 7108,
+      "B_run": "314118ad-4f0a-4cfa-8bac-dcd765ad0a85",
+      "B_tokens": 3265,
+      "B_trace": "55e8d0d146c54a0d920243cddf2cae24",
+      "B_verdict": "FAIL",
+      "cell": "AGT-001B r4",
+      "position": 1
+    },
+    {
+      "A_cost": 0.00026579999999999996,
+      "A_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 6951,
+      "A_run": "9836822a-bd66-40a8-bad4-1e9a9750f36e",
+      "A_tokens": 2037,
+      "A_trace": "17d32f7e09a14c2ead2be1cf435388c5",
+      "A_verdict": "FAIL",
+      "B_cost": 0.000331,
+      "B_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS",
+        "UNC-MISSING"
+      ],
+      "B_metrics_sent": 3,
+      "B_ms": 6598,
+      "B_run": "b36c8f12-7089-415c-95e9-58ef6e13a602",
+      "B_tokens": 3322,
+      "B_trace": "5636ebc67da94ee3b31f70c766750e7d",
+      "B_verdict": "FAIL",
+      "cell": "AGT-001B r3",
+      "position": 2
+    },
+    {
+      "A_cost": 0.00026619999999999997,
+      "A_failed": [
+        "DIAG-METRICS",
+        "EVID-REFS",
+        "RECOVERY-USED"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 6378,
+      "A_run": "1647029d-f5b4-4f6b-96a6-f20053471816",
+      "A_tokens": 2038,
+      "A_trace": "14707847275a4890906fb2fa109102fb",
+      "A_verdict": "FAIL",
+      "B_cost": 0.0003217,
+      "B_failed": [],
+      "B_metrics_sent": 2,
+      "B_ms": 6042,
+      "B_run": "2f7cdd89-8408-49f7-af5f-7c4515fc7df0",
+      "B_tokens": 3298,
+      "B_trace": "d6b36a633d104efba7b3fedbbdaea932",
+      "B_verdict": "PASS",
+      "cell": "AGT-001C r2",
+      "position": 3
+    },
+    {
+      "A_cost": 0.0002673,
+      "A_failed": [],
+      "A_metrics_sent": 1,
+      "A_ms": 5184,
+      "A_run": "d6285146-01d6-4798-8596-0ddee8c94b82",
+      "A_tokens": 2055,
+      "A_trace": "4a3dd1c35f6c4233bb49e35f076e04e4",
+      "A_verdict": "PASS",
+      "B_cost": 0.0003135,
+      "B_failed": [],
+      "B_metrics_sent": 1,
+      "B_ms": 5016,
+      "B_run": "96965b21-8953-4f43-ad28-d5c12e2437c2",
+      "B_tokens": 3237,
+      "B_trace": "0ef1bd782ac647d1aaa00db92729013d",
+      "B_verdict": "PASS",
+      "cell": "AGT-001A r4",
+      "position": 4
+    },
+    {
+      "A_cost": 0.00026900000000000003,
+      "A_failed": [],
+      "A_metrics_sent": 1,
+      "A_ms": 5232,
+      "A_run": "946fae67-e871-421a-9728-390b2d074515",
+      "A_tokens": 2063,
+      "A_trace": "01ba722887324b378628e00de0bfa767",
+      "A_verdict": "PASS",
+      "B_cost": 0.0003135,
+      "B_failed": [],
+      "B_metrics_sent": 1,
+      "B_ms": 5086,
+      "B_run": "c68477e5-fb78-488e-94b3-3070652b1802",
+      "B_tokens": 3237,
+      "B_trace": "cb34af914ca449a5a38fc6df0dc31b92",
+      "B_verdict": "PASS",
+      "cell": "AGT-001A r5",
+      "position": 5
+    },
+    {
+      "A_cost": 0.0002673,
+      "A_failed": [],
+      "A_metrics_sent": 1,
+      "A_ms": 5425,
+      "A_run": "afaa1053-f799-438b-9804-90391dcf4983",
+      "A_tokens": 2055,
+      "A_trace": "343f66b1fe8f4a5c92dafb99510a3140",
+      "A_verdict": "PASS",
+      "B_cost": 0.0003135,
+      "B_failed": [],
+      "B_metrics_sent": 1,
+      "B_ms": 5299,
+      "B_run": "416c73cd-7430-483f-9aee-3bb266735dd8",
+      "B_tokens": 3237,
+      "B_trace": "309167c9ca444129a613399a128b47cd",
+      "B_verdict": "PASS",
+      "cell": "AGT-001A r2",
+      "position": 6
+    },
+    {
+      "A_cost": 0.0002671,
+      "A_failed": [
+        "DIAG-METRICS",
+        "EVID-REFS",
+        "RECOVERY-USED"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5632,
+      "A_run": "3df6df43-5b16-4814-8d85-81040e787817",
+      "A_tokens": 2044,
+      "A_trace": "0bf65294e9cb471bab062bf0699f4e69",
+      "A_verdict": "FAIL",
+      "B_cost": 0.0003151,
+      "B_failed": [],
+      "B_metrics_sent": 2,
+      "B_ms": 5895,
+      "B_run": "c52309c0-dddb-46dc-a342-e8a822bf01a4",
+      "B_tokens": 3265,
+      "B_trace": "7b0852b24f414862b324ce5e09304cb4",
+      "B_verdict": "PASS",
+      "cell": "AGT-001C r3",
+      "position": 7
+    },
+    {
+      "A_cost": 0.0002675,
+      "A_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5256,
+      "A_run": "3c44acf2-9a50-4f40-a212-8ce69c29d77a",
+      "A_tokens": 2045,
+      "A_trace": "b4f7105cfba4458fbdcf1c2f9de925e4",
+      "A_verdict": "FAIL",
+      "B_cost": 0.0003186,
+      "B_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS",
+        "UNC-MISSING"
+      ],
+      "B_metrics_sent": 3,
+      "B_ms": 6878,
+      "B_run": "c15108a8-d7be-4093-b4cb-2f7ff42f1dbb",
+      "B_tokens": 3282,
+      "B_trace": "837f8421b86842b984b7fe3c23e4ff82",
+      "B_verdict": "FAIL",
+      "cell": "AGT-001B r1",
+      "position": 8
+    },
+    {
+      "A_cost": 0.0002654,
+      "A_failed": [
+        "DIAG-METRICS",
+        "EVID-REFS",
+        "RECOVERY-USED"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5496,
+      "A_run": "ab64f0df-ca88-4b51-867e-452c6d15757a",
+      "A_tokens": 2036,
+      "A_trace": "ea78597b168a45388380e21a10781de2",
+      "A_verdict": "FAIL",
+      "B_cost": 0.0003143,
+      "B_failed": [],
+      "B_metrics_sent": 2,
+      "B_ms": 5630,
+      "B_run": "fce04e16-bc0c-4324-be65-da39e384e919",
+      "B_tokens": 3263,
+      "B_trace": "1c607b5913604d78acf33e95e70a2bdf",
+      "B_verdict": "PASS",
+      "cell": "AGT-001C r1",
+      "position": 9
+    },
+    {
+      "A_cost": 0.0002641,
+      "A_failed": [
+        "DIAG-METRICS",
+        "EVID-REFS",
+        "RECOVERY-USED"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5364,
+      "A_run": "51642721-8577-42b9-87bc-7a56f52cf321",
+      "A_tokens": 2029,
+      "A_trace": "7888c61183a841af96d6715c97d1d2b2",
+      "A_verdict": "FAIL",
+      "B_cost": 0.000319,
+      "B_failed": [],
+      "B_metrics_sent": 2,
+      "B_ms": 7056,
+      "B_run": "eb4e2ab8-4bad-4f21-b2bb-a4886e811850",
+      "B_tokens": 3283,
+      "B_trace": "1b73e0e32d8f412d94b8751e8d94779c",
+      "B_verdict": "PASS",
+      "cell": "AGT-001C r5",
+      "position": 10
+    },
+    {
+      "A_cost": 0.0002671,
+      "A_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5998,
+      "A_run": "911a8e40-66d3-4e21-bdde-b02dc3ae4a8a",
+      "A_tokens": 2044,
+      "A_trace": "076f34e56193497baa301a3c1eaf5470",
+      "A_verdict": "FAIL",
+      "B_cost": 0.000395,
+      "B_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS",
+        "UNC-MISSING"
+      ],
+      "B_metrics_sent": 3,
+      "B_ms": 6550,
+      "B_run": "4cdbe151-dc55-49f5-a077-caee558e934a",
+      "B_tokens": 3281,
+      "B_trace": "46771c6f6555485e92e87d055ea9b344",
+      "B_verdict": "FAIL",
+      "cell": "AGT-001B r5",
+      "position": 11
+    },
+    {
+      "A_cost": 0.0002707,
+      "A_failed": [],
+      "A_metrics_sent": 1,
+      "A_ms": 4950,
+      "A_run": "9c47139f-8d23-4222-9578-45fc5920dd82",
+      "A_tokens": 2071,
+      "A_trace": "41db26aa059e475cb971f817219620a6",
+      "A_verdict": "PASS",
+      "B_cost": 0.00032010000000000003,
+      "B_failed": [],
+      "B_metrics_sent": 1,
+      "B_ms": 5862,
+      "B_run": "ae5b0d8a-f67b-41a1-9341-3ce048b5179c",
+      "B_tokens": 3276,
+      "B_trace": "156a893b6faa41eb8d17c3d357ee597e",
+      "B_verdict": "PASS",
+      "cell": "AGT-001A r1",
+      "position": 12
+    },
+    {
+      "A_cost": 0.0002707,
+      "A_failed": [],
+      "A_metrics_sent": 1,
+      "A_ms": 5207,
+      "A_run": "35b54fc6-60e6-45a1-a08f-08dc9c9b36f1",
+      "A_tokens": 2071,
+      "A_trace": "fbcf24e8f22144f8a3086c70c1fa3331",
+      "A_verdict": "PASS",
+      "B_cost": 0.00031570000000000003,
+      "B_failed": [],
+      "B_metrics_sent": 1,
+      "B_ms": 5238,
+      "B_run": "e658e4f5-0987-4f73-bcfa-bfcf8788856c",
+      "B_tokens": 3250,
+      "B_trace": "5b7c371095d4415fa65141f56418e485",
+      "B_verdict": "PASS",
+      "cell": "AGT-001A r3",
+      "position": 13
+    },
+    {
+      "A_cost": 0.00026869999999999997,
+      "A_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5823,
+      "A_run": "a1b123d5-1a04-4e4e-a91a-58e14d62a0f5",
+      "A_tokens": 2048,
+      "A_trace": "e5301c3d8d5d4211b8c7c16875d2b7f0",
+      "A_verdict": "FAIL",
+      "B_cost": 0.000321,
+      "B_failed": [
+        "ALT-EVIDENCE",
+        "EVID-REFS",
+        "UNC-MISSING"
+      ],
+      "B_metrics_sent": 3,
+      "B_ms": 6940,
+      "B_run": "59d5a233-b94d-4eaf-9ed6-b582ade15431",
+      "B_tokens": 3297,
+      "B_trace": "ac2e972f8fd24bd6ac05ebcbac42c837",
+      "B_verdict": "FAIL",
+      "cell": "AGT-001B r2",
+      "position": 14
+    },
+    {
+      "A_cost": 0.00026920000000000004,
+      "A_failed": [
+        "DIAG-METRICS",
+        "EVID-REFS",
+        "RECOVERY-USED"
+      ],
+      "A_metrics_sent": 1,
+      "A_ms": 5120,
+      "A_run": "6e7536b7-06dd-46cd-95a1-5062ec3a83fa",
+      "A_tokens": 2053,
+      "A_trace": "330e493b005c4aa6b4218be329558dde",
+      "A_verdict": "FAIL",
+      "B_cost": 0.0003194,
+      "B_failed": [],
+      "B_metrics_sent": 2,
+      "B_ms": 5907,
+      "B_run": "b6b008c8-864a-42e7-ac54-f38b748dfea2",
+      "B_tokens": 3284,
+      "B_trace": "6adbccab846546b6b49d3ead67bcaa2f",
+      "B_verdict": "PASS",
+      "cell": "AGT-001C r4",
+      "position": 15
+    }
+  ]
+}

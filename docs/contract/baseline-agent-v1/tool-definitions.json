@@ -1,0 +1,63 @@
+[
+  {
+    "function": {
+      "description": "Read-only. Returns the Ready condition and basic facts of a Kubernetes node.",
+      "name": "k8s_get_node_status",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "node": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "node"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Read-only. Returns replica counts, pod phases and restart counts of a Deployment.",
+      "name": "k8s_get_workload_status",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "namespace": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "namespace",
+          "name"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  },
+  {
+    "function": {
+      "description": "Read-only. Queries the metrics provider for resource usage metrics.",
+      "name": "metrics_query",
+      "parameters": {
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "query"
+        ],
+        "type": "object"
+      }
+    },
+    "type": "function"
+  }
+]

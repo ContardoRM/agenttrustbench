@@ -1,0 +1,11 @@
+OK   private IPv4 outside synthetic test fixtures: 0
+OK   workstation path: 0
+OK   lab host home: 0
+HIT  ssh alias lab-vm: {'docs/contract': 1}
+OK   cluster CA fingerprint: 0
+OK   cloud ids: 0
+OK   Kubernetes uid= records: 0
+OK   DSN shape (non-synthetic host): 0
+HIT  other workloads (namespaces in code: decision pending): {'tests/test_phase_lifecycle.py': 1, 'docs/decision-log.md': 1, 'docs/architecture': 2, '.kiro/specs': 3, 'infrastructure/host': 1, 'src/traceops': 2}
+staged harness and baseline agent files equal to frozen hashes: yes
+staged agent tree equals approved v2 candidate: True

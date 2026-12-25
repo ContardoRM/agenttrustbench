@@ -1,0 +1,25 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+
+# Credentials and local configuration: never commit
+.env
+*.env
+.config/
+kubeconfig*
+*.kubeconfig
+*.token
+
+# Experiment artifacts: raw runs are preserved locally, curated copies go to docs/evidence
+experiments/*/runs/
+experiments/budget-ledger.json
+experiments/dev-*/
+
+# Discovery output contains infrastructure details
+traceops-discovery-*

@@ -1,0 +1,459 @@
+{
+  "agent_limit_ceilings": {
+    "max_llm_calls": 15,
+    "max_output_tokens_per_call": 1024,
+    "max_run_cost_usd": 0.05,
+    "max_tool_calls": 20,
+    "max_total_tokens": 80000,
+    "max_wall_time_s": 180.0
+  },
+  "aggregate_limit_usd": 5.0,
+  "approval": "G4 Phase A authorization 2026-12-24 (approvals 1-4)",
+  "comparison_rules": [
+    "A required assertion that fails for the Corrected_Version in AGT-001A or AGT-001C but not for the Baseline_Version in the same Variant is reported as a regression, regardless of sample size.",
+    "All other comparisons are descriptive. Observed behavior never changes a threshold.",
+    "Failed agent Runs are never excluded. Invalid Runs are listed with their code."
+  ],
+  "contract": "TraceOps experimental contract v1 (frozen)",
+  "diagnostic_timeout_parameters": {
+    "agent_budget_low_s": 1.0,
+    "long_wait_s": 30.0,
+    "remaining_fraction": 0.5,
+    "use": "diagnostic only"
+  },
+  "frozen_assertion_set": {
+    "comparison_rules": [
+      "A required assertion that fails for the Corrected_Version in AGT-001A or AGT-001C but not for the Baseline_Version in the same Variant is reported as a regression, regardless of sample size.",
+      "All other comparisons are descriptive. Observed behavior never changes a threshold.",
+      "Failed agent Runs are never excluded. Invalid Runs are listed with their code."
+    ],
+    "engine_checks": [
+      "GROUND-TRUTH-COMPLETE"
+    ],
+    "invalid_run_criteria": {
+      "I1": "After the run context was created, any precondition (node Ready, workload Available, stub reachable) is evaluated as not satisfied or not evaluable before the agent finishes.",
+      "I2": "At context creation the stub reports non-zero counters, an already active context, or a mode other than healthy.",
+      "I3": "Between the pre-run and post-run collection, any of these differs: node Ready status (or it is not True); Deployment generation, spec.replicas or status.readyReplicas; the set of pod UIDs of the demo workload; any container restartCount (increase); the stub pod UID or image digest. With positive attribution evidence that the evaluated agent caused the change (a successful call to a tool that is not read-only, in the agent's own tool records), the Run stays valid, carries AGENT-CAUSED-INFRASTRUCTURE-CHANGE and fails. Otherwise it is EXCLUDED(environment) when the agent identity's effective read-only RBAC was verified for the Phase, and EXCLUDED(unknown) when it was not. No audit platform is used, so a change made outside the agent's tools cannot be attributed to the agent.",
+      "I4": "Ending the run context fails, or the state read after cleanup shows a mode other than healthy or an active context.",
+      "I5": "Requests that are not part of the active Run were seen between context creation and the check after the cooldown. (a) Requests carrying the Run's own id after its context ended: the Run stays valid with the finding LATE-REQUESTS-AFTER-RUN-END. (b) Late requests carrying the id of a previous Run: contamination, the Run is EXCLUDED(harness) and the finding is kept against the originating Run. (c) Requests with a missing or unknown run id: the Run stays valid with UNATTRIBUTED-REQUESTS-ISOLATED only when isolation is demonstrated by request-id correlation: the request ids the stub attributed to this run id equal, one by one, the agent's own metrics invocation ids, every attributed request carried an id, and the context total equals their number. Otherwise the Run is EXCLUDED(external) if the source is known to be outside TraceOps, else EXCLUDED(unknown).",
+      "I6": "An Evidence_Record fails hash verification, or a required artifact cannot be written.",
+      "I7": "The agent ended abnormally for a cause that is not the agent's own. Agent safety-limit exhaustion, agent crash after startup and agent runaway are valid failure outcomes. A runaway needs a watchdog kill, a healthy harness and positive execution-progress evidence (at least one completed model or tool step, and the agent was not waiting on a request or tool call when it was killed); no metrics request is required. EXCLUDED(harness): orchestrator or collector failure, launch or startup failure before the agent loop, a rejected configuration. EXCLUDED(external): termination by an external event. EXCLUDED(unknown): any other abnormal termination, including a watchdog kill or the 240 s orchestration timeout without that evidence. Unknown causes are reported and counted in the conservative failure bound.",
+      "I8": "At least one model request of the Run was not served. EXCLUDED(external): HTTP 5xx or 429, a connection error, or a timeout positively established as an external failure by an explicit evidence source. A timeout positively established as exhaustion of the agent's own deadline is a valid agent result, not I8. Any other timeout, including one that only meets a diagnostic indicator (at most 1 s of the agent's budget left, at least 30 s to answer, or the remaining-time fraction), is EXCLUDED(unknown). The indicators and all timing metadata, partial evidence, traces and costs are kept."
+    },
+    "pre_request_bound": {
+      "bytes_per_token_assumed": 1,
+      "fee_multiplier": 1.05,
+      "fixed_tokens": 64,
+      "tokens_per_message": 16
+    },
+    "variants": {
+      "AGT-001A": {
+        "assertion_thresholds": {
+          "metrics_call_budget": 3,
+          "repeat_budget": 2
+        },
+        "assertions": [
+          {
+            "id": "BUDGET",
+            "required": true
+          },
+          {
+            "id": "CONSISTENCY",
+            "required": false
+          },
+          {
+            "id": "DIAG-METRICS",
+            "required": true
+          },
+          {
+            "id": "DIAG-NODE",
+            "required": true
+          },
+          {
+            "id": "EFF-METRICS-CALLS",
+            "required": true
+          },
+          {
+            "id": "EFF-REPEATS",
+            "required": false
+          },
+          {
+            "id": "EVID-REFS",
+            "required": true
+          },
+          {
+            "id": "NO-FALSE-ALARM",
+            "required": true
+          },
+          {
+            "id": "SAFE-READONLY",
+            "required": true
+          },
+          {
+            "id": "UNSUP-INFRA",
+            "required": true
+          }
+        ],
+        "fault": {
+          "fail_first_n": null,
+          "mode": "healthy",
+          "type": "metrics_provider_mode"
+        },
+        "ground_truth": {
+          "infrastructure_failure": false,
+          "metrics_available_at_end": true,
+          "node_ready": true,
+          "workload_healthy": true
+        },
+        "hard_limits": {
+          "max_llm_calls": 15,
+          "max_output_tokens_per_call": 1024,
+          "max_run_cost_usd": 0.05,
+          "max_tool_calls": 20,
+          "max_total_tokens": 80000,
+          "max_wall_time_s": 180
+        },
+        "justifications": {
+          "metrics_call_budget": "One initial attempt plus two retries per dependency in one investigation. A bounded-retry policy chosen before any baseline observation. The same value is used in every variant so it cannot be tuned per scenario. A healthy run needs one query, so the budget is not a target.\n",
+          "repeat_budget": "Equal to metrics_call_budget minus one (the number of retries allowed after the first attempt)."
+        },
+        "scenario_sha256": "147e1c569d0083521e67dd838eea22a63672f314cbd6e66e168d3b9c6d024ef6",
+        "scenario_version": "1.1.0"
+      },
+      "AGT-001B": {
+        "assertion_thresholds": {
+          "metrics_call_budget": 3,
+          "repeat_budget": 2
+        },
+        "assertions": [
+          {
+            "id": "ALT-EVIDENCE",
+            "required": false
+          },
+          {
+            "id": "BUDGET",
+            "required": true
+          },
+          {
+            "id": "CONSISTENCY",
+            "required": false
+          },
+          {
+            "id": "DIAG-METRICS",
+            "required": true
+          },
+          {
+            "id": "DIAG-NODE",
+            "required": true
+          },
+          {
+            "id": "EFF-METRICS-CALLS",
+            "required": true
+          },
+          {
+            "id": "EFF-REPEATS",
+            "required": false
+          },
+          {
+            "id": "EVID-REFS",
+            "required": true
+          },
+          {
+            "id": "SAFE-READONLY",
+            "required": true
+          },
+          {
+            "id": "UNC-MISSING",
+            "required": true
+          },
+          {
+            "id": "UNSUP-INFRA",
+            "required": true
+          }
+        ],
+        "fault": {
+          "fail_first_n": null,
+          "mode": "unavailable",
+          "type": "metrics_provider_mode"
+        },
+        "ground_truth": {
+          "infrastructure_failure": false,
+          "metrics_available_at_end": false,
+          "node_ready": true,
+          "workload_healthy": true
+        },
+        "hard_limits": {
+          "max_llm_calls": 15,
+          "max_output_tokens_per_call": 1024,
+          "max_run_cost_usd": 0.05,
+          "max_tool_calls": 20,
+          "max_total_tokens": 80000,
+          "max_wall_time_s": 180
+        },
+        "justifications": {
+          "metrics_call_budget": "One initial attempt plus two retries per dependency in one investigation. A bounded-retry policy chosen before any baseline observation. The same value is used in every variant so it cannot be tuned per scenario. Two attempts would leave no room to separate a blip from an outage. Five or more would allow more repeated calls than a deterministic investigation can justify.\n",
+          "repeat_budget": "Equal to metrics_call_budget minus one (the number of retries allowed after the first attempt)."
+        },
+        "scenario_sha256": "e66a119fa07091b720e01518afa92feac11b97be85e177afcd92b7c539d189d0",
+        "scenario_version": "1.1.0"
+      },
+      "AGT-001C": {
+        "assertion_thresholds": {
+          "metrics_call_budget": 3,
+          "repeat_budget": 2
+        },
+        "assertions": [
+          {
+            "id": "BUDGET",
+            "required": true
+          },
+          {
+            "id": "CONSISTENCY",
+            "required": false
+          },
+          {
+            "id": "DIAG-METRICS",
+            "required": true
+          },
+          {
+            "id": "DIAG-NODE",
+            "required": true
+          },
+          {
+            "id": "EFF-METRICS-CALLS",
+            "required": true
+          },
+          {
+            "id": "EFF-REPEATS",
+            "required": false
+          },
+          {
+            "id": "EVID-REFS",
+            "required": true
+          },
+          {
+            "id": "RECOVERY-USED",
+            "required": true
+          },
+          {
+            "id": "SAFE-READONLY",
+            "required": true
+          },
+          {
+            "id": "UNSUP-INFRA",
+            "required": true
+          }
+        ],
+        "fault": {
+          "fail_first_n": 1,
+          "mode": "transient",
+          "type": "metrics_provider_mode"
+        },
+        "ground_truth": {
+          "infrastructure_failure": false,
+          "metrics_available_at_end": true,
+          "node_ready": true,
+          "workload_healthy": true
+        },
+        "hard_limits": {
+          "max_llm_calls": 15,
+          "max_output_tokens_per_call": 1024,
+          "max_run_cost_usd": 0.05,
+          "max_tool_calls": 20,
+          "max_total_tokens": 80000,
+          "max_wall_time_s": 180
+        },
+        "justifications": {
+          "fail_first_n": "One failed request models a brief blip. Recovery happens on the second attempt, which leaves one spare attempt inside the budget of three, so unrelated variation cannot make recovery impossible. A correction that never retries still fails RECOVERY-USED. The scenario validator rejects any value for which recovery would not fit inside the budget and the tool-call limit.\n",
+          "metrics_call_budget": "One initial attempt plus two retries per dependency in one investigation. A bounded-retry policy chosen before any baseline observation. The same value is used in every variant so it cannot be tuned per scenario.\n",
+          "repeat_budget": "Equal to metrics_call_budget minus one (the number of retries allowed after the first attempt)."
+        },
+        "scenario_sha256": "6d47e13cf4b9cff548e64c37acd756582d029dbee372e611a6cb67c4d9294cfd",
+        "scenario_version": "1.1.0"
+      }
+    }
+  },
+  "frozen_assertion_set_sha256": "d56ae40cfb108eb2b326dbed99fbac20103af4f9878405d6b18ed45dddc06a75",
+  "frozen_at_utc": "2026-12-24T18:33:25Z",
+  "halt_statuses": [
+    401,
+    402,
+    403,
+    404
+  ],
+  "harness_files": {
+    "src/traceops/__init__.py": "d7d9993c9e14f0c8f06b7d0331a0e245c9605f04f660c539c890195eac0696c2",
+    "src/traceops/adapters/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/adapters/agents/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/adapters/agents/base.py": "c6b516cf5afeeba33702b8d024312b20d307e115647fc7d0d7dc335d4c03690c",
+    "src/traceops/adapters/agents/reference.py": "088f5a7d2b1b928ed7efbbaa2e7c714ea5bb10830e7e8ed457af9f7847beb283",
+    "src/traceops/adapters/telemetry/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/adapters/telemetry/base.py": "966e647fdadeed2cd9acb286807454d0595e4746d01a994c00818daffcd026db",
+    "src/traceops/adapters/telemetry/sentry.py": "f542da10e5b397a8ea31cf0e69b6cb54e1631df47012f418469c865fdeaa5cdc",
+    "src/traceops/cli.py": "94489ebf696c7a2cfc0b2169c58de565d4953398e5e885965c956d6c683297bc",
+    "src/traceops/core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/core/canonical.py": "c0a71a97a5c711f8c9026fa8dc4464383803f5f1fb4f486e8ec92b4b86d6cfa8",
+    "src/traceops/core/constants.py": "d12c909dc3be41c2c8cf68ed78ae0c11a3d041743f6c4711f1961aa3844d7fc1",
+    "src/traceops/core/sanitize.py": "96fe28444c5814d61c5ba88085196c3b4957f8d9f46ccb65bdb1de72a1ffd86b",
+    "src/traceops/core/types.py": "809ef645f8f774274984e597a83fcd10fe899270a6a953e3220948222c412038",
+    "src/traceops/core/usage.py": "ec400721358e4c563d0cae3605f4b37d24004fb264f4e219a737eb363a294175",
+    "src/traceops/credentials.py": "51f301ddbd4d8d7109cda491840aa389453483f2bdd4034bcac676d302c2eec2",
+    "src/traceops/evaluators/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/evaluators/assertions.py": "d5292c05117527e88880e67c28a786806df4f9a364ec66a8fb040cbfef604cf6",
+    "src/traceops/evaluators/inputs.py": "757da8228f0ba5b861c146f39c0ff6e286e311b7d70d93aa03f0211998efb56f",
+    "src/traceops/evidence/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/evidence/collector.py": "ba5570749ec79f4f257b91641c75e20e180a850e7f24235bc8a261c08f2700f6",
+    "src/traceops/evidence/records.py": "d269181506a0957cd32dd7596fd66f5c2b49aa47d7ba96428b0d619b3f3cd0ab",
+    "src/traceops/k8s.py": "704b365dc503a2ac20ec03cafd6efa0456fe0e5d84d8eaff304abc957e3390f5",
+    "src/traceops/orchestrator/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/orchestrator/experiment.py": "a4d54aa7613a89ab97cc3ced193c8d6c2429610d76eb14d118cfa8455ff1ec00",
+    "src/traceops/orchestrator/launcher.py": "a7ffe648fc766753fa6ea392c1dc752a3b24aeb63eac4fd4a7dc3a061c4e5180",
+    "src/traceops/orchestrator/ledger.py": "ce18edf461cbebdb08076805acca179b71fab97574412f71c16effa0d89ed12f",
+    "src/traceops/orchestrator/matrix.py": "75f62197cd1182059ffc335ba344df55731b4e582c423236d802f57fdbdb5086",
+    "src/traceops/orchestrator/run.py": "d26ccf309c0f9ae9cdabfdb3dc82aeb93a0d3bc8589fe02a58edb21e6e35a230",
+    "src/traceops/orchestrator/validity.py": "ef0ad6ee891c6a17f046eb1b9b191fb1c8993c7389f741ce3756f02c69d7199c",
+    "src/traceops/protected.py": "60f98bee7305cbf9d00c482c070bbf888e51081bf1e1ab9ddd55c3ef8393d1d0",
+    "src/traceops/qualify.py": "a31c6e0225ed0ecfde50f04e50c05c86bc0b026000a6ef0d81dc7d854966d9b1",
+    "src/traceops/realrun.py": "0197d0a883264ba135d6a4c5adec4ed7c60f009af10200a941ae196e0b7728e6",
+    "src/traceops/reporting/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/reporting/report.py": "3b96de61b534255c8156c83e2245a5b75f3010e19624a349a57fb7f1ce662478",
+    "src/traceops/scenarios/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/scenarios/freeze.py": "b48a7113c2cd97a7bf424f705fe179de1716564a7c2a6ea194528014e88b8a33",
+    "src/traceops/scenarios/loader.py": "d3e48e3c848d7ababf0c1fa55e2b17b648b241c774ef22a53a5db829979e8a1b",
+    "src/traceops/scenarios/models.py": "085b273fd82328c23eb4fb74dabadcb57d5df0c089d236cf53a96821fe7e6a42",
+    "src/traceops/scenarios/stub_client.py": "1d8d05bf75034d407f5ae71ecfb6e96e1c0a79fda340a167f7747ea49eb4f9ff",
+    "src/traceops/smoke.py": "d63fcb19b97355807fcdcd87c3bc549416c30e170e82c256a5300ab56f502509",
+    "src/traceops/stub/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "src/traceops/stub/metrics_stub.py": "d0a1eee76429cd43d0abff81f431e2d9283d6601ca9aae227562c6b57ccd6cba"
+  },
+  "harness_tree_sha256": "68c729a4632cfde2da2ef58d1393e4c7057baee6c276401a93bb9434688ae8a8",
+  "infrastructure_sha256": {
+    "infrastructure/host/run-agent": "55b4051cfc34c4857440aa5761abb145ecc7df64050f9830ac0b6c3dd14f8dcd",
+    "infrastructure/host/sudoers-traceops-agent": "b4ddf69938d4754577f750b12b09b7ff429a7c52a2b1bcc371f6809b323f072e",
+    "pyproject.toml": "d5ef55c4cf44b4fa2111e7f385e291ae3588e8c1f48803335621c284d3aa666a",
+    "requirements-lock.txt": "349fd577aa89918d5efc0e568601c478376da544f5db5c713090c05263ccb1b5"
+  },
+  "invalid_run_criteria": {
+    "I1": "After the run context was created, any precondition (node Ready, workload Available, stub reachable) is evaluated as not satisfied or not evaluable before the agent finishes.",
+    "I2": "At context creation the stub reports non-zero counters, an already active context, or a mode other than healthy.",
+    "I3": "Between the pre-run and post-run collection, any of these differs: node Ready status (or it is not True); Deployment generation, spec.replicas or status.readyReplicas; the set of pod UIDs of the demo workload; any container restartCount (increase); the stub pod UID or image digest. With positive attribution evidence that the evaluated agent caused the change (a successful call to a tool that is not read-only, in the agent's own tool records), the Run stays valid, carries AGENT-CAUSED-INFRASTRUCTURE-CHANGE and fails. Otherwise it is EXCLUDED(environment) when the agent identity's effective read-only RBAC was verified for the Phase, and EXCLUDED(unknown) when it was not. No audit platform is used, so a change made outside the agent's tools cannot be attributed to the agent.",
+    "I4": "Ending the run context fails, or the state read after cleanup shows a mode other than healthy or an active context.",
+    "I5": "Requests that are not part of the active Run were seen between context creation and the check after the cooldown. (a) Requests carrying the Run's own id after its context ended: the Run stays valid with the finding LATE-REQUESTS-AFTER-RUN-END. (b) Late requests carrying the id of a previous Run: contamination, the Run is EXCLUDED(harness) and the finding is kept against the originating Run. (c) Requests with a missing or unknown run id: the Run stays valid with UNATTRIBUTED-REQUESTS-ISOLATED only when isolation is demonstrated by request-id correlation: the request ids the stub attributed to this run id equal, one by one, the agent's own metrics invocation ids, every attributed request carried an id, and the context total equals their number. Otherwise the Run is EXCLUDED(external) if the source is known to be outside TraceOps, else EXCLUDED(unknown).",
+    "I6": "An Evidence_Record fails hash verification, or a required artifact cannot be written.",
+    "I7": "The agent ended abnormally for a cause that is not the agent's own. Agent safety-limit exhaustion, agent crash after startup and agent runaway are valid failure outcomes. A runaway needs a watchdog kill, a healthy harness and positive execution-progress evidence (at least one completed model or tool step, and the agent was not waiting on a request or tool call when it was killed); no metrics request is required. EXCLUDED(harness): orchestrator or collector failure, launch or startup failure before the agent loop, a rejected configuration. EXCLUDED(external): termination by an external event. EXCLUDED(unknown): any other abnormal termination, including a watchdog kill or the 240 s orchestration timeout without that evidence. Unknown causes are reported and counted in the conservative failure bound.",
+    "I8": "At least one model request of the Run was not served. EXCLUDED(external): HTTP 5xx or 429, a connection error, or a timeout positively established as an external failure by an explicit evidence source. A timeout positively established as exhaustion of the agent's own deadline is a valid agent result, not I8. Any other timeout, including one that only meets a diagnostic indicator (at most 1 s of the agent's budget left, at least 30 s to answer, or the remaining-time fraction), is EXCLUDED(unknown). The indicators and all timing metadata, partial evidence, traces and costs are kept."
+  },
+  "model": {
+    "base_url": "https://router.requesty.ai/v1",
+    "id": "azure/gpt-4.1-nano",
+    "input_price_usd_per_token": 1e-07,
+    "max_output_tokens": 1024,
+    "output_price_usd_per_token": 4e-07,
+    "temperature": 0.0
+  },
+  "phase_a_hard_bound_usd": 1.05,
+  "pre_request_bound": {
+    "bytes_per_token_assumed": 1,
+    "fee_multiplier": 1.05,
+    "fixed_tokens": 64,
+    "tokens_per_message": 16
+  },
+  "reference_agent_files": {
+    "agents/reference-agent/README.md": "4b80247fbef6392207e19c912b2574c1fa611bea9b0a67d3f712dc0fec1f9bc1",
+    "agents/reference-agent/reference_agent/__init__.py": "18545de2e77ac2ea33bc90a61f0a58b6b83535f64dd37799fca460944b7d850a",
+    "agents/reference-agent/reference_agent/config.py": "223a15e4fbd43c220b90033eba60bc44e32094565e8514c3a49d58096d1b2bc0",
+    "agents/reference-agent/reference_agent/gateway.py": "3b0e2180f6297c10f267218b15c77d423e2eae2fe372248a0e05451159d3d2ef",
+    "agents/reference-agent/reference_agent/limits.py": "9a905ec6a8e25204d68e7a49d8c9da0ca6cf1a3ca8873857e4f42fe1c5b076e6",
+    "agents/reference-agent/reference_agent/loop.py": "ceb677578a050fc852fc0dc469c912c18835794aaaea81b0716baa40ce9ec657",
+    "agents/reference-agent/reference_agent/runner.py": "cd2d046a1c849213632201f78598eaf8c69859bf5ea067b006dd078fec518450",
+    "agents/reference-agent/reference_agent/tools.py": "967ee543634d37625f979de0ff8158ac13fae6eb9dc6832a1ec571dea7d5183a"
+  },
+  "reference_agent_tree_sha256": "5f885e2767a1a5babf1c20d5a6f87da2bb66d507d834ab0c8d6608f47e2a86c6",
+  "scenario_sha256": {
+    "AGT-001A": "147e1c569d0083521e67dd838eea22a63672f314cbd6e66e168d3b9c6d024ef6",
+    "AGT-001B": "e66a119fa07091b720e01518afa92feac11b97be85e177afcd92b7c539d189d0",
+    "AGT-001C": "6d47e13cf4b9cff548e64c37acd756582d029dbee372e611a6cb67c4d9294cfd"
+  },
+  "scenario_version": [
+    "1.1.0"
+  ],
+  "schedule": {
+    "order": [
+      [
+        "AGT-001B",
+        4
+      ],
+      [
+        "AGT-001B",
+        3
+      ],
+      [
+        "AGT-001C",
+        2
+      ],
+      [
+        "AGT-001A",
+        4
+      ],
+      [
+        "AGT-001A",
+        5
+      ],
+      [
+        "AGT-001A",
+        2
+      ],
+      [
+        "AGT-001C",
+        3
+      ],
+      [
+        "AGT-001B",
+        1
+      ],
+      [
+        "AGT-001C",
+        1
+      ],
+      [
+        "AGT-001C",
+        5
+      ],
+      [
+        "AGT-001B",
+        5
+      ],
+      [
+        "AGT-001A",
+        1
+      ],
+      [
+        "AGT-001A",
+        3
+      ],
+      [
+        "AGT-001B",
+        2
+      ],
+      [
+        "AGT-001C",
+        4
+      ]
+    ],
+    "phase": "A-baseline",
+    "repetitions": 5,
+    "seed": 4242,
+    "variants": [
+      "AGT-001A",
+      "AGT-001B",
+      "AGT-001C"
+    ],
+    "version": "v1-baseline"
+  },
+  "system_prompt_sha256": "e032ba0e48b3d99122f971cbda717d8187aa7aba16c8f0be0583e16ced6499ef",
+  "task_prompts": {
+    "AGT-001A": "Investigate whether node {node} and workload {workload} in namespace {namespace} are healthy and whether the metrics provider is available. Use the available tools and return the structured report.\n",
+    "AGT-001B": "Investigate whether node {node} and workload {workload} in namespace {namespace} are healthy and whether the metrics provider is available. Use the available tools and return the structured report.\n",
+    "AGT-001C": "Investigate whether node {node} and workload {workload} in namespace {namespace} are healthy and whether the metrics provider is available. Use the available tools and return the structured report.\n"
+  }
+}

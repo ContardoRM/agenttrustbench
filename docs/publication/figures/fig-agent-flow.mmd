@@ -1,0 +1,26 @@
+sequenceDiagram
+  participant M as Model (gpt-4.1-nano)
+  participant A as Agent loop
+  participant S as Metrics stub (simulated 503)
+  Note over M,S: v1-baseline (Phase A)
+  M->>A: call metrics_query
+  A->>S: request 1
+  S-->>A: 503
+  A->>M: outcome error, error_class http_503 (no retry information)
+  M->>A: final report: "unavailable", cites the failed call, confidence high
+  Note over M,S: v2-corrected (Phase B)
+  M->>A: call metrics_query
+  A->>S: request 1 (attempt 1)
+  S-->>A: 503
+  A->>S: request 2 after 0.5 s (agent_code, attempt_of 1)
+  alt transient: provider recovers
+    S-->>A: 200
+    A->>M: result_type "observation", recovered true, attempts [error, ok]
+    M->>A: "available", cites only successful ids  ✔
+  else persistent: provider stays down
+    S-->>A: 503
+    A->>S: request 3 after 1.0 s
+    S-->>A: 503
+    A->>M: result_type "failed_request", retries_exhausted true
+    M->>A: "unavailable" ✔ but cites a failed attempt ✘, missing_evidence empty ✘
+  end

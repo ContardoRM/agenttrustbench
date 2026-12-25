@@ -1,0 +1,15 @@
+== AI Agents dashboard (screenshots dashboard-ai*.png: project traceops-ai, Dec 24, all envs) vs local records
+trace-isolation runs (Dec 24 12:00 UTC, two runs) span inventory sent: {"gen_ai.chat": 6, "gen_ai.execute_tool": 6, "gen_ai.invoke_agent": 2, "traceops.run": 2}
+trace-isolation tokens from docs/evidence/telemetry-finding-001.md: 3603 input + 436 output = 4039
+LLM calls: dashboard 96 | Phase A 45 + Phase B 45 = 90 | + trace isolation 6 = 96 -> EQUAL
+tool calls: dashboard 111 | Phase A 45 + Phase B 60 = 105 | + trace isolation 6 = 111 -> EQUAL
+tokens: dashboard 83842 | Phase A 30726 + Phase B 49077 = 79803 | + trace isolation 4039 = 83842 -> EQUAL
+tool split Phase A + B: {'k8s_get_node_status': 30, 'k8s_get_workload_status': 30, 'metrics_query': 45} | dashboard: metrics_query 47, k8s_get_node_status 32, k8s_get_workload_status 32
+
+== local record of the cached call (run 2f7cdd89, Phase B AGT-001C r2)
+call 1: input 654 output 68 | gateway-reported cost 0.0000926 | list-price equivalent 0.0000926 | ratio 1.000
+call 2: input 1111 output 15 | gateway-reported cost 0.0001171 | list-price equivalent 0.0001171 | ratio 1.000
+call 3: input 1304 output 146 | gateway-reported cost 0.0001120 | list-price equivalent 0.0001888 | ratio 0.593
+local usage record fields: ['cost_available', 'cost_source', 'gateway_reported_cost_usd', 'input_tokens', 'output_tokens', 'sentry_estimated_cost_usd', 'total_tokens']
+
+== arithmetic check (hypothesis, not a gateway figure): (1304-1024) x 1e-7 + 1024 x 0.25e-7 + 146 x 4e-7 = 0.0001120 USD; gateway-reported 0.0001120 USD

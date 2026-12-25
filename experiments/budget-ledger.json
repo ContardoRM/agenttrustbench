@@ -1,0 +1,430 @@
+{
+  "limits": {
+    "comparative": 2.0,
+    "smoke": 0.5,
+    "exploratory": 1.0,
+    "reserve": 1.5
+  },
+  "entries": [
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-llm",
+      "usd": 1.02e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-a7d0b566edc3",
+      "usd": 0.000175,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-dfb36f8a533e",
+      "usd": 0.000175,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-3eda689ba88e",
+      "usd": 0.000176,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-aac14bc51f19",
+      "usd": 0.0001712,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-c415e9f307e6",
+      "usd": 0.0007512,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-c732052efca5",
+      "usd": 0.0007592,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "smoke-8c3eead9951a",
+      "usd": 0.0007632,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T1-1",
+      "usd": 1.02e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T1-2",
+      "usd": 1.02e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T1-3",
+      "usd": 1.66e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T1-4",
+      "usd": 1.66e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T1-5",
+      "usd": 1.66e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T2-1",
+      "usd": 0.0001166,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T2-2",
+      "usd": 0.0001134,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T2-3",
+      "usd": 0.0001134,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T2-4",
+      "usd": 0.0001134,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-azure_gpt-41-nano-T2-5",
+      "usd": 0.0001134,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-864214d714b4",
+      "usd": 0.0002655,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-ea9ba7cbd6d7",
+      "usd": 0.0002644,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-5d335fcbb7db",
+      "usd": 0.0002689,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-1e9d4f5c3729",
+      "usd": 0.0002689,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-ee8a2f16a82d",
+      "usd": 0.0002623,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T1-1",
+      "usd": 4.08e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T1-2",
+      "usd": 4.08e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T1-3",
+      "usd": 4.08e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T1-4",
+      "usd": 4.08e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T1-5",
+      "usd": 4.08e-05,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T2-1",
+      "usd": 0.000524,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T2-2",
+      "usd": 0.0005128,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T2-3",
+      "usd": 0.0005304,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T2-4",
+      "usd": 0.000524,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-openai_gpt-41-mini-T2-5",
+      "usd": 0.000532,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-c9fa8b3f4430",
+      "usd": 0.0008432,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-2fb692b8f0a4",
+      "usd": 0.0008352,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-682699cfb708",
+      "usd": 0.0008372,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-aabbcea81e07",
+      "usd": 0.0008372,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "qual-733db07d2205",
+      "usd": 0.0008372,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "tiso-58bbc7463117",
+      "usd": 0.0002692,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "smoke",
+      "run_id": "tiso-b94e88edf9fd",
+      "usd": 0.0002655,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "da3c1550-1155-4d48-b9d9-e885689a1202",
+      "usd": 0.0002658,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "9836822a-bd66-40a8-bad4-1e9a9750f36e",
+      "usd": 0.0002658,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "1647029d-f5b4-4f6b-96a6-f20053471816",
+      "usd": 0.0002662,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "d6285146-01d6-4798-8596-0ddee8c94b82",
+      "usd": 0.0002673,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "946fae67-e871-421a-9728-390b2d074515",
+      "usd": 0.000269,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "afaa1053-f799-438b-9804-90391dcf4983",
+      "usd": 0.0002673,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "3df6df43-5b16-4814-8d85-81040e787817",
+      "usd": 0.0002671,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "3c44acf2-9a50-4f40-a212-8ce69c29d77a",
+      "usd": 0.0002675,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "ab64f0df-ca88-4b51-867e-452c6d15757a",
+      "usd": 0.0002654,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "51642721-8577-42b9-87bc-7a56f52cf321",
+      "usd": 0.0002641,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "911a8e40-66d3-4e21-bdde-b02dc3ae4a8a",
+      "usd": 0.0002671,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "9c47139f-8d23-4222-9578-45fc5920dd82",
+      "usd": 0.0002707,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "35b54fc6-60e6-45a1-a08f-08dc9c9b36f1",
+      "usd": 0.0002707,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "a1b123d5-1a04-4e4e-a91a-58e14d62a0f5",
+      "usd": 0.0002687,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "6e7536b7-06dd-46cd-95a1-5062ec3a83fa",
+      "usd": 0.0002692,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "314118ad-4f0a-4cfa-8bac-dcd765ad0a85",
+      "usd": 0.0003154,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "b36c8f12-7089-415c-95e9-58ef6e13a602",
+      "usd": 0.000331,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "2f7cdd89-8408-49f7-af5f-7c4515fc7df0",
+      "usd": 0.0003217,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "96965b21-8953-4f43-ad28-d5c12e2437c2",
+      "usd": 0.0003135,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "c68477e5-fb78-488e-94b3-3070652b1802",
+      "usd": 0.0003135,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "416c73cd-7430-483f-9aee-3bb266735dd8",
+      "usd": 0.0003135,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "c52309c0-dddb-46dc-a342-e8a822bf01a4",
+      "usd": 0.0003151,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "c15108a8-d7be-4093-b4cb-2f7ff42f1dbb",
+      "usd": 0.0003186,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "fce04e16-bc0c-4324-be65-da39e384e919",
+      "usd": 0.0003143,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "eb4e2ab8-4bad-4f21-b2bb-a4886e811850",
+      "usd": 0.000319,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "4cdbe151-dc55-49f5-a077-caee558e934a",
+      "usd": 0.000395,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "ae5b0d8a-f67b-41a1-9341-3ce048b5179c",
+      "usd": 0.0003201,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "e658e4f5-0987-4f73-bcfa-bfcf8788856c",
+      "usd": 0.0003157,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "59d5a233-b94d-4eaf-9ed6-b582ade15431",
+      "usd": 0.000321,
+      "basis": "gateway_reported"
+    },
+    {
+      "bucket": "comparative",
+      "run_id": "b6b008c8-864a-42e7-ac54-f38b748dfea2",
+      "usd": 0.0003194,
+      "basis": "gateway_reported"
+    }
+  ]
+}
