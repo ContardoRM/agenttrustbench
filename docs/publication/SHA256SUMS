@@ -1,5 +1,5 @@
-7cf9b25112e6bdff4faacc60432d67b34225549d650509ea008102e2156afa8a  ./article-dev.md
-a3ca3fc38c01b623204ee08346969c729b09a3132d432f8e61fb3fffa2ef2343  ./article-draft.md
+02967badab56fafc3414fdc6c1cce16d7cbd543269020dcff74322c3dbe5db44  ./article-dev.md
+4441c04b3a75e534264dd26d550d5ee741a01a5d8ec1bc61288f0ba42e92ba30  ./article-draft.md
 f35d4ad4b454c6a221db6785dce47b0a6d41f84322b6c080546bf74dc3ace7d8  ./demo-storyboard.md
 a20c53b8e9ebe72eff789073570de3267a9d1f580a8a0546c5898e73383a1be6  ./evidence/g7-visual-reconciliation.out
 c5382468c350c022442422c7a5394beb0cddb38101fb872ccb1aade26a490b9d  ./evidence/metrics-verification.out
@@ -40,7 +40,7 @@ e05bf7e483147077538009099e72d5b481b7916bb5451c0db091c6ba8034d84a  ./figures/fig-
 f519cfb5b76003b8684c4edc1a10fff4b301dfb234a8f977f0a133ecf7711c94  ./figures/mermaid/mermaid-config.json
 60cb1d986255292c186e7e29284a16b6778e168253cbb140f876e1c6e425394f  ./image-upload-map.md
 6403540ff3d8c4d2d586e220e90f392dc47eeb8c3dc08984ad52e28b1f278008  ./operator-actions.md
-3b1baa8fb025339d67d105bcaa262608e0f74ebe1d4728df8d5b9f8da28bc93a  ./README.public.md
+1f6cf2dff292cf6156c4e5e96fcaf7ede18fda08a1d51087201965632e66517e  ./README.public.md
 65f242af45d00544f3a2a9e0bf35eb479b4adb87d5ef4c261e7586218fd03fff  ./release-plan.md
 10571b6d405987b50f482c947ebc0db146eebe852b9ffc34bc5154c3d9a4f515  ./screenshots/s1a-phase-b-transient-span-list.png
 fdc94c1a257c0cb7eb6594bf9331d9ff7ccdba52dbfd2648dbddc13c2dffab89  ./screenshots/s1b-phase-b-persistent-span-list.png

@@ -1,8 +1,8 @@
-# AgentTrustBench (TraceOps)
+# AgentTrustBench
 
 **Can you trust an AI agent's incident report when its own dependencies fail?**
 
-AgentTrustBench is a small, reproducible reliability lab for one tool-calling infrastructure-investigation agent. It runs the agent against a real single-node Kubernetes cluster with a **simulated** metrics provider that fails persistently or transiently. Every run is traced with **Sentry Agent Tracing**, and a deterministic evaluator scores each report against independently collected evidence.
+AgentTrustBench is a small, reproducible reliability lab for one tool-calling infrastructure-investigation agent. **TraceOps** is its reference implementation, the code in this repository: harness, evidence collector, deterministic evaluator and agent. The lab runs the agent against a real two-node MicroK8s cluster. The experiment targets one node, `microk8s-lab`: the metrics stub and the demo workload are pinned to it, and the agent may read only that node. The agent's metrics provider is a **simulated** stub that fails persistently or transiently. Every run is traced with **Sentry Agent Tracing**, and a deterministic evaluator scores each report against independently collected evidence.
 
 ![Cover](docs/publication/figures/cover.png)
 
@@ -24,7 +24,7 @@ Frozen contract, 2 × 15 runs, `azure/gpt-4.1-nano`, temperature 0.0, seed 4242,
 | Persistent failure: names the missing source | 5/5 | **0/5 (regression)** |
 | Tokens / duration / gateway cost per run | baseline | +59.7% / +8.6% / +20.8% |
 
-The correction combined three changes: bounded retries in code, explicit success or failure semantics in tool results, and prompt rules for evidence and confidence. It fixed the transient case. It did not fix evidence reporting under persistent failure, and it introduced a new failure there. **Correct diagnoses are not the same as trustworthy evidence.**
+The correction combined three changes: bounded retries in code, explicit success or failure semantics in tool results, and prompt rules for evidence and confidence. With it, the transient case passed. Evidence reporting under persistent failure still failed, and a new failure appeared there. Which of the three changes caused which effect is untested (no ablation). **Correct diagnoses are not the same as trustworthy evidence.**
 
 ![Pass rates](docs/publication/figures/fig-pass-rates.png)
 ![Diagnosis vs compliance](docs/publication/figures/fig-diagnosis-vs-compliance.png)

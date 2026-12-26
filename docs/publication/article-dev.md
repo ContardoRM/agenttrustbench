@@ -1,7 +1,7 @@
 ---
-title: My AI Agent Learned to Retry. It Still Couldn't Be Trusted.
+title: "AgentTrustBench: My AI Agent Learned to Retry. It Still Couldn't Be Trusted."
 published: false
-tags: devchallenge, sentrychallenge, ai, agents
+tags: devchallenge, sentrychallenge, ai, sre
 cover_image: https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/figures/cover.png
 ---
 
@@ -14,10 +14,10 @@ I wanted to know whether I could trust such an agent when its own dependencies f
 
 ## What I Built
 
-**TraceOps** is a small reliability lab for one tool-calling agent:
+**AgentTrustBench** is a small reliability lab for one tool-calling agent. **TraceOps** is its reference implementation: the harness, evidence collector, evaluator and agent in the repository.
 
 - **The agent**: a plain Python loop (no framework) on `azure/gpt-4.1-nano` at temperature 0.0, through the Requesty gateway. Three read-only tools: `k8s_get_node_status`, `k8s_get_workload_status`, `metrics_query`. It returns a structured JSON report: health claims, metrics availability, confidence, missing evidence, and the tool-call ids it cites as evidence.
-- **The environment**: a real single-node MicroK8s cluster. Node and workload facts are real. The metrics provider is a **simulated stub** that I can switch between *healthy*, *persistent failure* (every request returns HTTP 503) and *transient failure* (the first request returns 503, then it recovers).
+- **The environment**: a real two-node MicroK8s cluster. The experiment targets one node, `microk8s-lab`: the metrics stub and the demo workload are pinned to it, and the agent may read only that node. Node and workload facts are real. The metrics provider is a **simulated stub** that I can switch between *healthy*, *persistent failure* (every request returns HTTP 503) and *transient failure* (the first request returns 503, then it recovers).
 - **The judge**: a deterministic evaluator that never trusts the agent. It compares the report with independent evidence collected by a separate read-only identity: Kubernetes state before and after the run, and the stub's own per-request counters with request ids.
 - **Isolation**: the agent runs as its own Linux user through a wrapper with resource limits, short-lived Kubernetes tokens and read-only RBAC; it never sees the stub's control token or the evaluator's evidence.
 
@@ -31,7 +31,7 @@ A 2:46 walkthrough of the experiment: the lab, the baseline and corrected traces
 
 ## Code
 
-[github.com/ContardoRM/agenttrustbench](https://github.com/ContardoRM/agenttrustbench): the agent, the harness and evaluator, the frozen contract, the offline test suite (503 tests, no credentials or network needed) and the sanitized reports. Raw per-run artifacts and lab operations logs are not published.
+[github.com/ContardoRM/agenttrustbench](https://github.com/ContardoRM/agenttrustbench): the TraceOps reference implementation (the agent, the harness and evaluator), the frozen contract, the offline test suite (503 tests, no credentials or network needed) and the sanitized reports. Raw per-run artifacts and lab operations logs are not published.
 
 ## How I Traced My Agent with Sentry
 
@@ -42,7 +42,14 @@ Every run is one Sentry trace:
 - `gen_ai.chat`: one span per model call, created by the Sentry Python SDK's OpenAI integration (sentry-sdk 3.0.2), with input and output token counts.
 - `gen_ai.execute_tool`: one span per tool call, created by the agent, with `gen_ai.tool.name`, the tool invocation id, and **error status when the call failed**.
 
-Prompt and response content capture is off; only identifiers, statuses and token counts leave the machine.
+Prompt and response content capture is off. The spans carry operational metadata instead, for example:
+- span names, timings and statuses;
+- error classes and short status messages;
+- model and tool names and token counts;
+- run, scenario, variant and tool-attempt identifiers;
+- the SDK's own environment fields, with a fixed server name instead of the host name.
+
+The SDK's default integrations are disabled. Every span, including those from the OpenAI integration, passes through a sanitizer before it is sent.
 
 Two things had to be fixed before the traces could be trusted as evidence:
 
@@ -118,14 +125,14 @@ Before it touched the paid model, the full offline suite passed (503 tests, 25 o
 **Persistent failure, still failing.** The agent now made exactly three requests and correctly reported the provider `unavailable`. The diagnosis was right in 5/5. But:
 
 - it still cited a failed attempt as evidence (4 runs cited the last failed attempt, 1 cited all three), and
-- it **left `missing_evidence` empty in 5/5 runs**, which the baseline never did. That assertion went from 5/5 to 0/5. The correction introduced a regression.
+- it **left `missing_evidence` empty in 5/5 runs**, which the baseline never did. That assertion went from 5/5 to 0/5: a regression that appeared with the combined correction. Which of its three changes caused it is untested.
 
 ![Phase B persistent trace: three failed metrics_query attempts](https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/screenshots/s2b-phase-b-persistent-waterfall.png)
 *Phase B, persistent failure (trace `55e8d0d1…`): 10 spans, three failed `metrics_query` attempts, then the report that still cites one of them.*
 
 ![Correct answers vs complete compliance](https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/figures/fig-diagnosis-vs-compliance.png)
 
-This is the result I did not expect. **The diagnosis became fully correct (15/15), while full contract compliance reached only 10/15.** The trace shows exactly what the agent did with each dependency, and the evaluator shows that the report about it was still wrong. My hypotheses, untested: the tool message puts the last attempt's id in its top-level `tool_invocation_id` field, and the model cites that field as before; and my own rule "unavailable if every attempt failed" may have led the model to treat the outage as *observed*, so not missing. Either way, prompt rules did not reliably fix the persistent case.
+This is the result I did not expect. **The diagnosis became fully correct (15/15), while full contract compliance reached only 10/15.** The trace shows exactly what the agent did with each dependency, and the evaluator shows that the report about it was still wrong. My hypotheses, untested: the tool message puts the last attempt's id in its top-level `tool_invocation_id` field, and the model cites that field as before; and my own rule "unavailable if every attempt failed" may have led the model to treat the outage as *observed*, so not missing. Either way, the combined correction, prompt rules included, did not fix the persistent case.
 
 ![Recovery and evidence](https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/figures/fig-recovery-and-evidence.png)
 
@@ -133,14 +140,14 @@ This is the result I did not expect. **The diagnosis became fully correct (15/15
 
 ![Trade-offs](https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/figures/fig-tradeoffs.png)
 
-Per run on average: tokens +59.7% (2,048 → 3,272, mostly the longer prompt), duration +8.6% (5.6 s → 6.1 s), gateway-billed cost +20.8% (USD 0.000268 → 0.000323). Model calls stayed at 3. Phase A cost USD 0.0040119, Phase B USD 0.0048468, so the whole comparative experiment cost USD 0.0088587.
+Per run on average: total tokens +59.7% (2,048 → 3,272, mostly input tokens: +65.6% input, +8.0% output), duration +8.6% (5.6 s → 6.1 s), gateway-billed cost +20.8% (USD 0.000268 → 0.000323). Model calls stayed at 3. Phase A cost USD 0.0040119, Phase B USD 0.0048468, so the whole comparative experiment cost USD 0.0088587.
 
 The cost increase is smaller than the token increase. Every Phase A call was billed at list price; in Phase B, 14 of 45 calls were billed below list price, so the list-price increase would have been about 47%. Prompt caching is a plausible reason: one inspected call shows 1,024 cache-read input tokens in Sentry, and its cost matches cached pricing exactly (see Bonus). For the other below-list calls it stays unconfirmed, because my local records don't capture cached tokens.
 
 ## Limitations
 
 - 5 runs per scenario, one model, temperature 0.0, three scenarios. The results are consistent within each cell, but they are not a statistical study and do not generalize to other agents or models.
-- The correction combines three changes. Without an ablation I can't say which change caused which effect. The transient improvement needs both the retry and correct reporting; the persistent regression points at prompt and message semantics, not at the retries.
+- The correction combines three changes. Without an ablation I can't say which change caused which effect. My working hypotheses, both untested: the transient improvement depends on the retries and on the new tool-result semantics together, and the persistent regression comes from the prompt and message semantics rather than from the retries.
 - The agent's retry budget (3 requests) equals the evaluator's pre-registered request budget. I disclosed this before Phase B.
 - The metrics failures are simulated; node and workload facts are real.
 - The evidence rule treats only successful observations as evidence. In the persistent case, a correct "unavailable" claim based only on failed requests cannot be cited without failing it. I kept the rule frozen and report this as a limitation of the rule.
@@ -148,7 +155,7 @@ The cost increase is smaller than the token increase. Every Phase A call was bil
 
 ## Next: a deterministic Evidence Gate
 
-The lesson I'm taking away: **recovery belongs in code, and so does evidence discipline.** Retries worked because they were deterministic. The evidence rules failed because they were requests to the model.
+The lesson I'm drawing, as a design hypothesis rather than a tested result: **recovery belongs in code, and so does evidence discipline.** The retries, which are deterministic code, worked. The evidence rules, which are instructions to the model, did not hold. I think that difference is the reason; an ablation would test it.
 
 The next step, not built yet, is an Evidence Gate between the model's report and the user. It is a code check that rejects or rewrites a report when:
 
@@ -160,7 +167,7 @@ The trace already holds everything the gate needs: every tool call, its status, 
 
 ## How Kiro shaped the project
 
-I built TraceOps with [Kiro](https://kiro.dev) using spec-driven development: requirements, design and tasks were written and reviewed before code, and the work moved through approval gates (G0 to G7) that I signed off one at a time. The baseline-first rule ("never manufacture a baseline failure"), the contract freeze before the first paid request, the read-only infrastructure checks and the evidence checksums all came from that process. When something broke (a credential script, an RBAC check, a CA path) the agent stopped at the gate with a finding instead of improvising.
+I built AgentTrustBench and its TraceOps implementation with [Kiro](https://kiro.dev) using spec-driven development: requirements, design and tasks were written and reviewed before code, and the work moved through approval gates (G0 to G7) that I signed off one at a time. The baseline-first rule ("never manufacture a baseline failure"), the contract freeze before the first paid request, the read-only infrastructure checks and the evidence checksums all came from that process. When something broke (a credential script, an RBAC check, a CA path) the agent stopped at the gate with a finding instead of improvising.
 
 ## Traces and Screenshots
 
@@ -180,13 +187,16 @@ Representative pairs (the waterfalls above):
 
 ## Bonus
 
-- **Broken tool calls:** the failed `metrics_query` spans were the starting point of the whole investigation. In Phase B every retry attempt is visible as its own span, linked to the first attempt, and matches the stub's request ids one for one.
+- **Broken tool calls:** the failed `metrics_query` spans were the starting point of the whole investigation. For the Phase B retries, three levels of verification cover different scopes:
+  - *Experiment-wide, local records (15/15 runs):* every attempt the agent sent equals the stub's recorded request ids, in order, none missing. Every retry is recorded as agent code with `attempt_of` set to the first attempt.
+  - *Experiment-wide, server-side aggregate (Sentry export):* in every run, the per-run `metrics_query` outcomes equal the local log and the stub's counters (30 attempts: 20 error, 10 ok). The export did not include the attempt-linkage or error-class attributes.
+  - *One representative run, server-side attributes (`2f7cdd89…`, screenshots):* attempt 1 carries `error.type = http_503`; attempt 2 carries `traceops.tool_attempt = 2` and `traceops.tool_attempt_of` pointing to attempt 1. Attempt linkage in Sentry is shown for this run only.
 - **Conversations:** every AI span carries `gen_ai.conversation.id` equal to the run id (verified server side for all 225 AI spans of both phases). The Conversations view for run `2f7cdd89…` shows one conversation: 1 trace, 3 LLM calls, 3.2K tokens, 1 error, and the failed and recovered `metrics_query` calls in order. The root run span has no conversation attribute, by design.
 
   ![Conversations view for run 2f7cdd89](https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/screenshots/s6-conversation-2f7cdd89.png)
 - **Prompt caching, one observed call:** the last chat span of run `2f7cdd89…` shows `gen_ai.usage.cache_read.input_tokens = 1024`. Its gateway cost (USD 0.0001120, 59% of list price) is exactly what 1,024 tokens at a quarter of the input price would give. That explains this one call. I can't say how many of the other below-list calls were cached, because my local records don't capture cached tokens.
 
   ![Chat span usage with cache_read input tokens](https://raw.githubusercontent.com/ContardoRM/agenttrustbench/main/docs/publication/screenshots/s4c-chat-usage-cache-read.png)
-- **Tokens:** the trace token counts matched the gateway's usage exactly, which made the +59.7% prompt cost of the correction measurable per model call.
+- **Tokens:** the trace token counts matched the gateway's usage exactly, which made the correction's +59.7% total token usage measurable per model call. The gateway-billed cost rose by a separate 20.8%.
 
 *AI assistance disclosure: the code, experiment scripts and this article were produced with an AI coding agent (Kiro) under my review and approval at every gate. The demo video was assembled programmatically from the published figures and screenshots, and its narration is a synthetic voice generated locally with Kokoro-82M (Apache-2.0). All numbers come from the experiment's artifacts.*
