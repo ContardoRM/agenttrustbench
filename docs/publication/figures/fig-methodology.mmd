@@ -1,5 +1,6 @@
 flowchart TB
-  S["Scenarios AGT-001A/B/C<br/>(healthy, persistent 503, transient 503)"] --> F["Contract frozen before any run<br/>assertion set d56ae40c, model, limits, seed 4242"]
+  S["Scenarios AGT-001A/B/C<br/>(healthy, persistent 503, transient 503)"] --> Q["Preliminary smoke tests and model qualification<br/>select the model; not part of the comparison"]
+  Q --> F["Contract frozen before the first baseline run<br/>assertion set d56ae40c, model, limits, seed 4242"]
   F --> PA["Phase A: v1-baseline<br/>15 runs, randomized order"]
   PA --> RCA["Root-cause analysis<br/>code, prompt, tool semantics, traces"]
   RCA --> C["v2-corrected<br/>bounded recovery + tool-result semantics + prompt rules<br/>(offline tests only)"]

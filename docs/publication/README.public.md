@@ -41,7 +41,7 @@ The correction combined three changes: bounded retries in code, explicit success
 
 ![Methodology](docs/publication/figures/fig-methodology.png)
 
-1. Scenarios, assertions, model settings, limits and the seed were frozen and hashed before the first paid request (`docs/contract/`).
+1. The experimental contract was frozen before the first baseline run: scenarios, assertions, model settings, limits and the seed were fixed and hashed on 2026-12-24 (`docs/contract/`). Preliminary smoke tests and model qualification, which selected the model, came earlier and are not part of the comparison (40 entries, USD 0.0125033, in `experiments/budget-ledger.json`).
 2. Phase A ran the unmodified baseline agent.
 3. A root-cause analysis read the code, prompt, tool semantics and traces (`docs/reports/g5-root-cause-analysis.md`).
 4. The correction was tested offline only, then Phase B ran it under the same contract and order.

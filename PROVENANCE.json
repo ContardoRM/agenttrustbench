@@ -1119,34 +1119,34 @@
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "1f6cf2dff292cf6156c4e5e96fcaf7ede18fda08a1d51087201965632e66517e",
+   "original_sha256": "1ca21662a8b677610d070a47d7a3d2d0ce4dac4c13f46ea4ff0d441f7bd8806f",
    "path": "docs/publication/README.public.md",
    "replacements": {},
-   "staged_sha256": "1f6cf2dff292cf6156c4e5e96fcaf7ede18fda08a1d51087201965632e66517e"
+   "staged_sha256": "1ca21662a8b677610d070a47d7a3d2d0ce4dac4c13f46ea4ff0d441f7bd8806f"
   },
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "93533856206aab81924cae8dcdd0f6bd940a3b64df347517469628782589dec7",
+   "original_sha256": "c59490dbb5cdd58fb185ae3e7876e7eeebba77384d7a4d47300a5f42738ce13e",
    "path": "docs/publication/SHA256SUMS",
    "replacements": {},
-   "staged_sha256": "93533856206aab81924cae8dcdd0f6bd940a3b64df347517469628782589dec7"
+   "staged_sha256": "c59490dbb5cdd58fb185ae3e7876e7eeebba77384d7a4d47300a5f42738ce13e"
   },
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "02967badab56fafc3414fdc6c1cce16d7cbd543269020dcff74322c3dbe5db44",
+   "original_sha256": "abef8fb4f5286422fae4955e836f39b667712868754d2d09c432a04188da7a15",
    "path": "docs/publication/article-dev.md",
    "replacements": {},
-   "staged_sha256": "02967badab56fafc3414fdc6c1cce16d7cbd543269020dcff74322c3dbe5db44"
+   "staged_sha256": "abef8fb4f5286422fae4955e836f39b667712868754d2d09c432a04188da7a15"
   },
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "4441c04b3a75e534264dd26d550d5ee741a01a5d8ec1bc61288f0ba42e92ba30",
+   "original_sha256": "ce53bcce4665deb2bd09e9906e743a15cd5b2f7601b4f4d8ac99c5fa0b1d2595",
    "path": "docs/publication/article-draft.md",
    "replacements": {},
-   "staged_sha256": "4441c04b3a75e534264dd26d550d5ee741a01a5d8ec1bc61288f0ba42e92ba30"
+   "staged_sha256": "ce53bcce4665deb2bd09e9906e743a15cd5b2f7601b4f4d8ac99c5fa0b1d2595"
   },
   {
    "changed": false,
@@ -1381,26 +1381,26 @@
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "90253b65c99df744260520e7a0b8d8d85b2093fe93c0391c417ff2daf8b77347",
+   "original_sha256": "b04f70ff93d8f87c4bdc45893ca19237eb60a4bf96ca0becc3d8074e4ee7499c",
    "path": "docs/publication/figures/fig-methodology.mmd",
    "replacements": {},
-   "staged_sha256": "90253b65c99df744260520e7a0b8d8d85b2093fe93c0391c417ff2daf8b77347"
+   "staged_sha256": "b04f70ff93d8f87c4bdc45893ca19237eb60a4bf96ca0becc3d8074e4ee7499c"
   },
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "d9cff6ee11b08777bf3db7ae153e6722f0a31c834b8c3e91557101922bc7af71",
+   "original_sha256": "89835cd64374baf4581755581861d19e5eb1bfa2ba8a6369d22e3f3afbe0c654",
    "path": "docs/publication/figures/fig-methodology.png",
    "replacements": {},
-   "staged_sha256": "d9cff6ee11b08777bf3db7ae153e6722f0a31c834b8c3e91557101922bc7af71"
+   "staged_sha256": "89835cd64374baf4581755581861d19e5eb1bfa2ba8a6369d22e3f3afbe0c654"
   },
   {
    "changed": false,
    "group": "sanitized",
-   "original_sha256": "1cb3755841ad4fc717744484ba3d53ba90588c71f11c90fe7c8cc1d10d4a0867",
+   "original_sha256": "601fa1d39a2729f40c8fea22e2e199c9dad8a50de1c31dc9860ff0eb47cb9819",
    "path": "docs/publication/figures/fig-methodology.svg",
    "replacements": {},
-   "staged_sha256": "1cb3755841ad4fc717744484ba3d53ba90588c71f11c90fe7c8cc1d10d4a0867"
+   "staged_sha256": "601fa1d39a2729f40c8fea22e2e199c9dad8a50de1c31dc9860ff0eb47cb9819"
   },
   {
    "changed": false,
@@ -1698,7 +1698,7 @@
    "group": "new",
    "path": "README.md",
    "source": "docs/publication/README.public.md",
-   "staged_sha256": "1f6cf2dff292cf6156c4e5e96fcaf7ede18fda08a1d51087201965632e66517e"
+   "staged_sha256": "1ca21662a8b677610d070a47d7a3d2d0ce4dac4c13f46ea4ff0d441f7bd8806f"
   }
  ],
  "note": "Public-release candidate. Originals are unchanged and sealed in the private repository; 'original_sha256' lets anyone holding the originals verify each copy. Sanitized copies replace host paths, private IPs, the SSH alias, the cluster CA fingerprint, cloud identifiers and Kubernetes object uids with placeholders.",

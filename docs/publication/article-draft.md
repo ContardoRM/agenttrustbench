@@ -61,7 +61,7 @@ Two things had to be fixed before the traces could be trusted as evidence:
 
 ### The baseline
 
-The experiment had a frozen contract: scenarios, assertions, model settings, limits and a random seed were fixed and hashed before the first request. Phase A ran the unmodified agent 15 times (5 per scenario, randomized order).
+The experimental contract was frozen before the first baseline run: scenarios, assertions, model settings, limits and a random seed were fixed and hashed. Earlier paid requests were preliminary smoke tests and model qualification, which are not part of the comparison. Phase A ran the unmodified agent 15 times (5 per scenario, randomized order).
 
 | Scenario | Runs passing every required assertion |
 |---|---|
@@ -168,7 +168,7 @@ The trace already holds everything the gate needs: every tool call, its status, 
 
 ## How Kiro shaped the project
 
-I built AgentTrustBench and its TraceOps implementation with [Kiro](https://kiro.dev) using spec-driven development: requirements, design and tasks were written and reviewed before code, and the work moved through approval gates (G0 to G7) that I signed off one at a time. The baseline-first rule ("never manufacture a baseline failure"), the contract freeze before the first paid request, the read-only infrastructure checks and the evidence checksums all came from that process. When something broke (a credential script, an RBAC check, a CA path) the agent stopped at the gate with a finding instead of improvising.
+I built AgentTrustBench and its TraceOps implementation with [Kiro](https://kiro.dev) using spec-driven development: requirements, design and tasks were written and reviewed before code, and the work moved through approval gates (G0 to G7) that I signed off one at a time. The baseline-first rule ("never manufacture a baseline failure"), the contract freeze before the first baseline run, the read-only infrastructure checks and the evidence checksums all came from that process. When something broke (a credential script, an RBAC check, a CA path) the agent stopped at the gate with a finding instead of improvising.
 
 ## Traces and Screenshots
 
